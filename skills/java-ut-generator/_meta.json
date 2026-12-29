@@ -1,0 +1,32 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "java-ut-generator",
+  "displayName": "Java UT Generator",
+  "brief": "Java unit test auto-generation skill based on Huawei testing practices",
+  "description": "**Prerequisites:**\n\n- Requires Java development environment\n- Requires JUnit 5 and Mockito dependencies\n- Requires Git for change analysis\n\n**Features:**\n\n- Incremental code identification via Git diff\n- Test coverage detection and reporting\n- Smart test case generation based on method signatures\n- Boundary condition analysis (null, empty, exceptions)\n- Automatic Mock object generation\n\n**Scenarios:**\n\n- Analyze test coverage following Huawei testing left-shift practices\n- Generate defensive test cases for Java methods\n- Perform change impact analysis for Git-modified code",
+  "labels": [
+    "java",
+    "unit-test",
+    "testing",
+    "huawei",
+    "coverage",
+    "mock",
+    "incremental"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-testing-ut",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1773705600000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1773705600000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

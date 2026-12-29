@@ -1,0 +1,35 @@
+{
+  "owner": "example-user",
+  "team": "云软件研发部",
+  "slug": "stack-trace-extractor",
+  "displayName": "堆栈跟踪提取器",
+  "brief": "用于从日志文件中精准提取多线程崩溃、死锁或异常的核心堆栈。",
+  "description": "**前置条件:**\n\n- 需要日志文件路径\n- 支持的日志格式：.log / .txt / .json / .csv / .xlsx\n\n**功能特性:**\n\n- 自动识别日志中的 Java 和 Python 异常、线程崩溃、死锁事件\n- 多格式支持：log、txt、csv、json、xlsx、excel\n- 根因分析：输出调用链、嫌疑定位、缺陷机制、修复建议、验证步骤\n- 高危信号检测：标注 null 检查缺失、死锁风险、递归问题等\n- 排查策略：提供数据流追踪、二分排查、假设验证等\n\n**使用场景:**\n\n- 分析日志中的异常事件\n- 排查服务崩溃或死锁问题\n- 定位空指针异常、根因分析\n- 多线程崩溃诊断",
+  "labels": [
+    "日志分析",
+    "堆栈提取",
+    "异常诊断",
+    "死锁检测",
+    "线程崩溃",
+    "根因分析",
+    "故障排查",
+    "Java",
+    "Python"
+  ],
+  "license": "HISL-2.0",
+  "type": "SOP",
+  "category": "rnd-testing-defect",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1779571200000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1779571200000,
+      "changes": "堆栈跟踪提取器技能首发"
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

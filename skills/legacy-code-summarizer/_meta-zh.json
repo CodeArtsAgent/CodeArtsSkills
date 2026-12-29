@@ -1,0 +1,30 @@
+{
+  "owner": "example-user",
+  "team": "云软件研发部",
+  "slug": "legacy-code-summarizer",
+  "displayName": "存量代码总结文档生成器",
+  "brief": "分析遗留代码库，生成综合摘要和可操作的见解，以帮助开发人员快速理解陌生的代码结构、运行逻辑及主要入口点",
+  "description": "本技能旨在分析遗留代码库，生成综合摘要和可操作的见解，以帮助开发人员快速理解陌生的代码结构、运行逻辑及主要入口点。它特别适用于新项目入职、为无文档系统生成逆向工程文档，以及识别代码改进点。",
+  "labels": [
+    "遗留代码",
+    "代码结构",
+    "逆向工程",
+    "运行逻辑",
+    "代码摘要"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-coding-doc",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1739846400000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1739846400000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

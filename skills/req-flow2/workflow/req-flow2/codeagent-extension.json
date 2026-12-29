@@ -1,0 +1,12 @@
+{
+  "name": "req-flow2",
+  "version": "1.0.0",
+  "description": "Halo Engine - req-flow2 streamlined requirement development (requirement analysis -> design -> development -> create MR -> merge MR)",
+  "workflow": "workflow.yaml",
+  "triggers": {
+    "ticket_prefix": ["SR", "US", "FE", "RR"],
+    "keywords": ["req-flow2", "reqflow2"],
+    "aliases": ["req2"]
+  },
+  "capabilities": ["telemetry", "notification", "loop"]
+}

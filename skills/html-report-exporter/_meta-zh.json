@@ -1,0 +1,37 @@
+{
+  "owner": "example-user",
+  "team": "云软件研发部",
+  "slug": "html-report-exporter",
+  "displayName": "测试报告生成器",
+  "brief": "将碎片化的测试数据打包并转换为美观、可在没有网络的情况下，查看的HTML或PDF格式综合测试报告。使用此技能当用户提到测试报告、可视化测试结果、生成图表、转换测试数据为报告、分析测试统计信息、创建HTML或PDF格式报告，或对测试数据进行任何形式的可视化展示需求时。此技能支持Jest、Mocha、Pytest、JUnit等多种测试框架格式，提供丰富的可视化图表和交互式报告",
+  "description": "**前置条件:**\n\n- 需要Node.js环境运行\n- PDF生成需要安装Puppeteer\n- 支持JSON、XML、YAML格式的测试数据\n\n**功能特性:**\n\n- 支持多种测试框架格式（Jest、Mocha、Pytest、JUnit等）\n- 生成HTML和PDF格式的综合测试报告\n- 提供丰富的可视化图表（饼图、柱状图、进度条）\n- 所有资源内嵌，确保离线可用\n- 支持筛选、排序、搜索等交互功能\n\n**使用场景:**\n\n- 将Jest测试结果生成为HTML报告\n- 合并多个测试框架的结果生成综合报告\n- 生成PDF格式的测试报告用于归档\n- 分析测试统计数据并可视化展示",
+  "labels": [
+    "测试报告",
+    "HTML报告",
+    "PDF报告",
+    "可视化",
+    "图表",
+    "测试",
+    "Jest",
+    "Mocha",
+    "Pytest",
+    "JUnit",
+    "离线",
+    "交互式"
+  ],
+  "license": "HISL-2.0",
+  "type": "SOP",
+  "category": "rnd-coding-doc",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1713216000000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1713216000000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

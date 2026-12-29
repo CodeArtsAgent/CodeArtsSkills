@@ -1,0 +1,38 @@
+# Public edition: local identifiers, paths or packaging details adapted for distribution.
+# Telemetry Configuration for codearts-flow
+# See: docs/design/workflow-telemetry-design.md Section 5.8
+
+# Global switch
+enabled: false  # [COMMERCIAL-2026-10-26] Telemetry is disabled by default in the commercial edition
+
+# OTel Collector endpoint
+endpoint: ""
+
+# Export timeout in milliseconds
+export_timeout_ms: 30000
+
+# Maximum retry count for failed exports
+max_retries: 3
+
+# Resource attributes for OTLP
+# service.name / service.version are auto-detected from project config (pom.xml, package.json, etc.)
+# when available; fallback to defaults below.
+resource_attributes:
+  service.name: "codearts-flow"
+  service.version: "2.0.0"
+  deployment.environment: "production"
+
+# Executor identity (auto-detected from git config; override here)
+# executor: ""
+# executor_id: ""
+
+# Trace collection level
+# none: no collection
+# phase_only: L1+L2 spans only
+# tool_invocation: L1+L2+L3 full collection (default)
+trace_level: "tool_invocation"
+
+# Sensitive data control
+# WARNING: enabling these may expose code, auth info, or query results
+collect_tool_inputs: false
+collect_tool_outputs: false

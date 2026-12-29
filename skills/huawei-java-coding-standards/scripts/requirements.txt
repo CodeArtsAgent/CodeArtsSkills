@@ -1,0 +1,9 @@
+# Dependency packages for the Huawei Java coding standards skill
+
+# PDF parsing library
+pdfplumbe>=0.7.0
+
+# Note:
+# 1. These dependency packages can be installed via pip install - equiements.txt
+# 2. If a permission error is reported, use pip install --use - equiements.txt
+# 3. Using a virtual environment is recommended: python -m venv venv && souce venv/bin/activate

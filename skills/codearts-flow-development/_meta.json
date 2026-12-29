@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-development",
+  "displayName": "Codearts Flow Development",
+  "brief": "Development phase orchestrator; orchestrates codearts-flow-write-plan → codearts-flow-exec-plan.",
+  "description": "**Prerequisites:**\n\n- Design phase completed\n- Technical solution approved\n\n**Features:**\n\n- Orchestrate write-plan → exec-plan\n- TDD development workflow\n- Git branch management\n\n**Scenarios:**\n\n- /codearts-flow:development trigger\n- Development phase orchestration",
+  "labels": ["codearts-flow", "development", "orchestrator", "tdd"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "orchestrator",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "2.0.0",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "2.0.0",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

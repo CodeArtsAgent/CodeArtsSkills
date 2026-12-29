@@ -1,0 +1,59 @@
+{
+  "skill_name": "codearts-flow-requirement",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow:requirement",
+      "should_trigger": true,
+      "expected_output": "Start requirement analysis phase",
+      "expectations": [
+        "Agent triggers codearts-flow-requirement skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "requirement analysis",
+      "should_trigger": true,
+      "expected_output": "Trigger requirement analysis phase",
+      "expectations": [
+        "Agent triggers codearts-flow-requirement skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "acceptance criteria",
+      "should_trigger": true,
+      "expected_output": "Generate acceptance criteria",
+      "expectations": [
+        "Agent triggers codearts-flow-requirement skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "product document update",
+      "should_trigger": true,
+      "expected_output": "Update product documentation",
+      "expectations": [
+        "Agent triggers codearts-flow-requirement skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-requirement",
+      "expectations": [
+        "Agent does not trigger codearts-flow-requirement skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-requirement",
+      "expectations": [
+        "Agent does not trigger codearts-flow-requirement skill"
+      ]
+    }
+  ]
+}

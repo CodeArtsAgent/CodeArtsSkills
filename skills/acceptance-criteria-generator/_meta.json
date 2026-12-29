@@ -1,0 +1,30 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "acceptance-criteria-generator",
+  "displayName": "Acceptance Criteria Generator",
+  "brief": "Utilizes Feature Mapping and Example Mapping methodologies to generate acceptance criteria based on Gherkin syntax (Given/When/Then).",
+  "description": "This skill employs Feature Mapping and Example Mapping methodologies to generate acceptance criteria based on Gherkin syntax (Given/When/Then). It features built-in Requirement Discovery; prior to generating criteria, it proactively initiates clarification inquiries regarding business rule boundaries and edge cases. Application Scenarios: 1. When producing testable technical specifications for user tasks; 2. When translating abstract business rules into concrete test scenarios; 3. When formalizing acceptance criteria based on feature backbones, Product Requirement Documents (PRDs), or raw user stories.",
+  "labels": [
+    "Acceptance Criteria",
+    "Business Rules",
+    "Edge Cases",
+    "Specifications",
+    "Test Scenarios"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-req-definition",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1739846400000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1739846400000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

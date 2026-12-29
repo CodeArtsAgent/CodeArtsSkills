@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-testing",
+  "displayName": "Codearts Flow Testing",
+  "brief": "Automated testing phase skill; executes unit tests, interface tests, and UI tests, and generates the test report.",
+  "description": "**Prerequisites:**\n\n- Code implementation completed\n- Test framework configured\n\n**Features:**\n\n- Execute unit tests\n- Execute API tests\n- Execute UI tests with Playwright\n- Generate test report\n\n**Scenarios:**\n\n- /codearts-flow:testing trigger\n- Automated testing phase",
+  "labels": ["codearts-flow", "testing", "unit-test", "ui-test", "playwright"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "testing",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

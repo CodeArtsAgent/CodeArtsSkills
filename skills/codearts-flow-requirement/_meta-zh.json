@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-requirement",
+  "displayName": "Codearts Flow 需求分析",
+  "brief": "需求分析阶段 skill，从 requirement-mcp-server 获取需求详情，生成验收标准，更新产品文档。",
+  "description": "**前置条件:**\n\n- 需求单号可用\n- MCP 服务器已配置\n\n**功能特性:**\n\n- 从 MCP 获取需求详情\n- 生成验收标准\n- 更新产品文档\n\n**使用场景:**\n\n- /codearts-flow:requirement 触发\n- 需求分析阶段",
+  "labels": ["codearts-flow", "需求", "验收标准", "产品文档"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "requirement",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-review",
+  "displayName": "Codearts Flow Review",
+  "brief": "Review phase skill; performs code review, submits review comments to CodeHub, and checks document sync.",
+  "description": "**Prerequisites:**\n\n- Code changes submitted\n- CodeHub MR created\n\n**Features:**\n\n- Execute code review\n- Submit review comments to CodeHub\n- Verify document synchronization\n\n**Scenarios:**\n\n- /codearts-flow:review trigger\n- Code review phase",
+  "labels": ["codearts-flow", "review", "code-review", "codehub"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "review",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

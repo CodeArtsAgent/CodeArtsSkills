@@ -1,0 +1,312 @@
+{
+  "skill_name": "codearts-flow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow SR2000010100001",
+      "should_trigger": true,
+      "expected_output": "Start full development workflow",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "development workflow",
+      "should_trigger": true,
+      "expected_output": "Trigger Codearts Flow skill",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "complete development workflow",
+      "should_trigger": true,
+      "expected_output": "Trigger full development workflow",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "requirement to delivery",
+      "should_trigger": true,
+      "expected_output": "Trigger end-to-end workflow",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "/codearts-flow --resume",
+      "should_trigger": true,
+      "expected_output": "Resume previous workflow",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "/codearts-flow --status",
+      "should_trigger": true,
+      "expected_output": "Check workflow status",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "/codearts-flow-req",
+      "should_trigger": true,
+      "expected_output": "Run requirement phase only",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "/codearts-flow-design",
+      "should_trigger": true,
+      "expected_output": "Run design phase only",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "/codearts-flow-dev",
+      "should_trigger": true,
+      "expected_output": "Run development phase only",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "/codearts-flow-check",
+      "should_trigger": true,
+      "expected_output": "Run code check phase only",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "/codearts-flow-review",
+      "should_trigger": true,
+      "expected_output": "Run review phase only",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "/codearts-flow-mr",
+      "should_trigger": true,
+      "expected_output": "Run MR phase only",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "/codearts-flow-test",
+      "should_trigger": true,
+      "expected_output": "Run testing phase only",
+      "expectations": [
+        "Agent triggers codearts-flow skill"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow",
+      "expectations": [
+        "Agent does not trigger codearts-flow skill"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow",
+      "expectations": [
+        "Agent does not trigger codearts-flow skill"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "bug fix",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "look at the log error",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "troubleshoot the problem",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "locate the root cause",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "analyze error.log",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "check the log",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "fault troubleshooting",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "null pointer exception",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "NullPointerException",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "NPE",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "TooManyResultsException",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "service crash",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "analyze the call chain",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "trace the link",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "locate the error node",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 31,
+      "prompt": "stack trace",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 32,
+      "prompt": "exception analysis",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 33,
+      "prompt": "thread crash",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    },
+    {
+      "id": 34,
+      "prompt": "deadlock issue",
+      "should_trigger": true,
+      "expected_output": "Trigger Bug Fix workflow (implicit)",
+      "expectations": [
+        "Agent triggers codearts-flow skill with bug_fix flow type"
+      ]
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

@@ -1,0 +1,30 @@
+{
+  "owner": "example-user",
+  "team": "云软件研发部",
+  "slug": "acceptance-criteria-generator",
+  "displayName": "验收标准生成器",
+  "brief": "运用功能映射（Feature Mapping）与示例映射（Example Mapping）方法论，生成基于 Gherkin 语法（Given/When/Then）的验收标准",
+  "description": "本技能运用功能映射（Feature Mapping）与示例映射（Example Mapping）方法论，生成基于 Gherkin 语法（Given/When/Then）的验收标准。其内置了需求发现（Discovery），在正式生成标准前，会主动针对业务规则边界与边缘场景（Edge Cases）发起澄清问询。适用场景：1.需要为用户任务（User Tasks）产出可测试的技术规格说明时；2.需要将抽象的业务规则转化为具体测试场景时；3.需要基于功能骨干（Backbone）、产品需求文档（PRD）或原始用户故事，形式化定义验收标准时。",
+  "labels": [
+    "验收标准",
+    "业务规则",
+    "边缘场景",
+    "规格说明",
+    "测试场景"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-req-definition",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1739846400000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1739846400000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

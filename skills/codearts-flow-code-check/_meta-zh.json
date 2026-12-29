@@ -1,0 +1,31 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-code-check",
+  "displayName": "Codearts Flow 代码检查",
+  "brief": "代码检查阶段 skill，优先用 codecheck 引擎做静态检查+修复，降级到内置规范+坏味道检测。",
+  "description": "**前置条件:**\n\n- codearts-flow 工作流已初始化\n- 代码变更已准备好审查\n\n**功能特性:**\n\n- codecheck 引擎整合（全量扫描+快速修复+AI修复）\n- 运行时插件检测，未安装时询问用户后一键安装\n- 降级到华为编程规范检查+代码坏味道检测\n- 文档同步验证\n\n**使用场景:**\n\n- /codearts-flow:code-check 触发\n- 代码质量审查阶段",
+  "labels": ["codearts-flow", "代码检查", "质量", "规范", "codecheck"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "code-check",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "2.1.0",
+    "publishedAt": 1785801600000
+  },
+  "history": [
+    {
+      "version": "2.1.0",
+      "publishedAt": 1785801600000
+    },
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

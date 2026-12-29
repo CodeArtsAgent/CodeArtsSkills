@@ -1,0 +1,256 @@
+apiVersion: codearts-flow/v1.1
+kind: Orchestration
+
+metadata:
+  name: requirement-dev
+  version: "3.0.0"
+  description: "Halo Engine - Requirement development (a complete R&D flow from requirement analysis to code archiving) - dynamic orchestration baseline"
+
+variables:
+  - name: change_name
+    type: string
+    required: true
+    source: input
+
+skills:
+  - name: codearts-flow-requirement
+    description: Requirement analysis skill
+  - name: codearts-flow-design
+    description: Design skill
+  - name: codearts-flow-development
+    description: Development implementation skill
+  - name: codearts-flow-code-check
+    description: Code check skill
+  - name: codearts-flow-review
+    description: Code review skill
+  - name: codearts-flow-testing
+    description: Test validation skill
+  - name: codearts-flow-archive
+    description: Archive skill
+  - name: codearts-flow-mr
+    description: Merge request skill
+
+phases:
+  - id: requirement
+    description: "Requirement analysis: analyze the requirement background and goals, clarify the scope and boundaries of changes, and produce a requirement proposal and delta specification"
+    flow_type: ask_confirm
+    products:
+      proposal.md: file
+      delta-spec.md: file
+      stories.md: file
+    steps:
+      - id: requirement_step
+        type: agent
+        skill_ref: codearts-flow-requirement
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/"
+          - type: command
+            cmd: "node ./validation/check-change-name.js"
+            expect_exit: 0
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+            contains: "Requirement background"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+            contains: "Acceptance criteria"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+            contains: "Given"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+            contains: "Then"
+            severity: error
+
+  - id: design
+    description: "Specification design: perform technical design based on the requirement proposal, and produce a detailed design plan and validation plan"
+    flow_type: ask_confirm
+    products:
+      delta-design.md: file
+      validation-design.md: file
+    steps:
+      - id: design_step
+        type: agent
+        skill_ref: codearts-flow-design
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+            contains: "Overview"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+            contains: "Interface"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+            contains: "Pass"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+            contains: "Fail"
+            severity: error
+
+  - id: development
+    description: "Development implementation: write code to implement the functionality based on the design plan, including task breakdown and automated validation"
+    flow_type: ask_confirm
+    loop:
+      max_iterations: 3
+      break_on:
+        - type: content_rule
+          path: "codespec/changes/{{variables.change_name}}/validation-result.yaml"
+          contains: "result: pass"
+      backoff:
+        type: exponential
+        base_ms: 2000
+        max_ms: 30000
+    products:
+      tasks.md: file
+      validation-result.yaml: file
+    steps:
+      - id: development_step
+        type: agent
+        skill_ref: codearts-flow-development
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/tasks.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/validation-result.yaml"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/tasks.md"
+            contains: "Task"
+            severity: error
+
+  - id: code-check
+    description: "Code check: run static analysis and coding standard checks to ensure code quality meets the standard"
+    flow_type: auto_continue
+    products:
+      code-check-report.md: file
+    steps:
+      - id: code_check_step
+        type: agent
+        skill_ref: codearts-flow-code-check
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/tasks.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/code-check-report.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/code-check-report.md"
+            contains: "Check results"
+            severity: error
+
+  - id: review
+    description: "Code review: perform manual code review, evaluate code correctness, maintainability, and security, and produce a review report"
+    flow_type: auto_continue
+    products:
+      review-report.md: file
+    steps:
+      - id: review_step
+        type: agent
+        skill_ref: codearts-flow-review
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/tasks.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/review-report.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/review-report.md"
+            contains: "Review"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/review-report.md"
+            contains: "Conclusion"
+            severity: error
+
+  - id: testing
+    description: "Test validation: run functional and regression tests, verify functional correctness with no regressions, and produce a test validation report"
+    flow_type: auto_continue
+    products:
+      validation-result.yaml: file
+    steps:
+      - id: testing_step
+        type: agent
+        skill_ref: codearts-flow-testing
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/review-report.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/validation-result.yaml"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/validation-result.yaml"
+            contains: "result"
+            severity: error
+
+  - id: archive
+    description: "Archive: organize the change documents and development process records, merge the branch, and prepare for the merge"
+    flow_type: auto_continue
+    products:
+      merge-log.md: file
+    steps:
+      - id: archive_step
+        type: agent
+        skill_ref: codearts-flow-archive
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/validation-result.yaml"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/merge-log.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/merge-log.md"
+            contains: "Archive"
+            severity: error
+
+  - id: mr
+    description: "Merge request: create a merge request (MR/PR), summarize the change information and test results, and wait for manual approval to merge"
+    flow_type: ask_confirm
+    products:
+      mr-summary.md: file
+    steps:
+      - id: mr_step
+        type: agent
+        skill_ref: codearts-flow-mr
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/merge-log.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/mr-summary.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/mr-summary.md"
+            contains: "Change"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/mr-summary.md"
+            contains: "MR"
+            severity: error
+
+governance:
+  - rule: "If the review finds issues, the development Agent must fix them"
+    type: mandatory
+    holder: reviewer

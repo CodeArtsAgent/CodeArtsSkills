@@ -1,0 +1,18 @@
+{
+  "displayName": "Codearts Flow - 平台开发工作流",
+  "description": "基于 superpower-with-files 的开发工作流 skill，整合需求、设计、开发、代码检查、检视、MR、自动化测试全流程，支持平台集成和文档同步。隐式触发关键词：bug修复、看日志报错、排查问题、定位根因、分析error.log、检查日志、故障排查、堆栈追踪、异常分析、空指针异常、NullPointerException、TooManyResultsException、服务崩溃、分析调用链、追踪链路、定位错误节点。",
+  "keywords": [
+    "平台",
+    "开发流程",
+    "工作流",
+    "需求",
+    "设计",
+    "MR",
+    "检视",
+    "自动化测试",
+    "Bug修复",
+    "故障排查",
+    "日志分析"
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

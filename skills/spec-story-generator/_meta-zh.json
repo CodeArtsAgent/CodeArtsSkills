@@ -1,0 +1,29 @@
+{
+  "owner": "example-user",
+  "team": "云软件研发部",
+  "slug": "spec-story-generator",
+  "displayName": "用户故事生成器",
+  "brief": "接收模糊的业务需求、用户反馈或功能描述，并将其转化为符合 **INVEST 原则** 的标准敏捷用户故事（User Stories）",
+  "description": "创建清晰、简洁的用户故事，结合用户故事格式与验收标准风格，用于将用户需求转化为可执行的开发工作，聚焦于成果，确保产品与工程团队之间的共识，并提供可测试的解决方案。使用场景(when to trigger):1.将用户需求转化为开发工作, 2.待办事项梳理和冲刺规划, 3.向工程和设计团队传达价值, 4.确保在开发前存在可测试的验收标准。",
+  "labels": [
+    "用户故事",
+    "功能描述",
+    "INVEST",
+    "验收标准"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-req-definition",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1739846400000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1739846400000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

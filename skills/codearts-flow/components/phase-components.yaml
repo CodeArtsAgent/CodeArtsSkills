@@ -1,0 +1,161 @@
+# components/phase-components.yaml
+# Skill registry - records only skill names and versions
+# skill loading rules:
+#   Loaded at runtime via skill(name='skill_name') or Agent()
+#   Installation directory name = skill_name, no additional path mapping needed
+#
+components_version: "2.0.0"
+
+builtin_skills:
+  - skill_name: "codearts-flow-requirement"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-design"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-development"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-code-check"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-review"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-testing"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-archive"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-mr"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-notification"
+    skill_version: "3.0.0"
+
+  - skill_name: "codearts-flow-telemetry"
+    skill_version: "3.0.0"
+
+  - skill_name: "codearts-flow-brainstorming"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-compose"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-doc-init"
+    skill_version: "1.0.0"
+
+  - skill_name: "codearts-flow-dry-run"
+    skill_version: "1.0.0"
+
+# FeSpec external skills (installed independently; the frontend_dev flow injects and invokes them through the orchestration layer)
+external_skills:
+  # --- Frontend design skill (conditionally executed in the design phase) ---
+  - skill_name: "frontend-design"
+    skill_version: "1.0.0"
+    description: "High-fidelity frontend page design + user confirmation (Phase 2.5)"
+    category: "design"
+    required_by: ["requirement_dev"]
+
+  # --- SDD skills (specification-driven enhancement, optional phases) ---
+  - skill_name: "sdd-design-alpha"
+    skill_version: "1.0.0"
+    description: "TDD test case generation (Phase 2.5a)"
+    category: "sdd"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "sdd-design-security"
+    skill_version: "1.0.0"
+    description: "Security design enhancement (Phase 2.5b)"
+    category: "sdd"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "sdd-validate-code"
+    skill_version: "1.0.0"
+    description: "Code-to-specification consistency verification (Phase 4.5a)"
+    category: "sdd"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "codehub-mr-refiner"
+    skill_version: "1.0.0"
+    description: "Automatic review comment fixing (Phase 5.5)"
+    category: "sdd"
+    required_by: ["requirement_dev"]
+
+  # --- Debugging skills (bug_fix/emergency_fix flows) ---
+  - skill_name: "stack-trace-extractor"
+    skill_version: "1.0.0"
+    description: "Precisely extract stack information from logs and locate the root cause"
+    category: "debug"
+    required_by: ["bug_fix", "emergency_fix"]
+
+  # --- Code check skills (code-check phase) ---
+  - skill_name: "huawei-java-coding-standards"
+    skill_version: "1.0.0"
+    description: "Huawei Java coding standards check"
+    category: "code-check"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "code-smell-detector"
+    skill_version: "1.0.0"
+    description: "Java overlong function/complexity detection"
+    category: "code-check"
+    required_by: ["requirement_dev"]
+
+  # --- Requirement skills (requirement phase) ---
+  - skill_name: "legacy-code-summarizer"
+    skill_version: "1.0.0"
+    description: "Comprehensive summary generation for legacy codebases"
+    category: "requirement"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "acceptance-criteria-generator"
+    skill_version: "1.0.0"
+    description: "Feature mapping→automatic acceptance criteria generation"
+    category: "requirement"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "spec-story-generator"
+    skill_version: "1.0.0"
+    description: "User story generation"
+    category: "requirement"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "api-spec-designer"
+    skill_version: "1.0.0"
+    description: "Automatic API specification design"
+    category: "requirement"
+    required_by: ["requirement_dev"]
+
+  # --- Review skills (review phase) ---
+  - skill_name: "code-reviewer"
+    skill_version: "1.0.0"
+    description: "Code risk review"
+    category: "review"
+    required_by: ["requirement_dev"]
+
+  # --- Testing skills (testing phase) ---
+  - skill_name: "java-ut-generator"
+    skill_version: "1.0.0"
+    description: "Java unit test generation"
+    category: "testing"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "unit-test-fixer"
+    skill_version: "1.0.0"
+    description: "Unit test fixing"
+    category: "testing"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "test-edge-case-analyzer"
+    skill_version: "1.0.0"
+    description: "Business code branch coverage analysis"
+    category: "testing"
+    required_by: ["requirement_dev"]
+
+  - skill_name: "html-report-exporter"
+    skill_version: "1.0.0"
+    description: "Package test data and export an HTML report"
+    category: "testing"
+    required_by: ["requirement_dev"]

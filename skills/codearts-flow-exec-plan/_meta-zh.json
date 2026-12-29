@@ -1,0 +1,27 @@
+{
+  "name": "codearts-flow-exec-plan",
+  "description": "TDD开发、批量执行。执行实现计划，TDD开发循环，完成后询问衔接后续阶段。",
+  "version": "1.0.0",
+  "category": "子流程",
+  "triggers": [
+    "/codearts-flow-exec-plan",
+    "exec-plan",
+    "计划执行",
+    "TDD开发"
+  ],
+  "dependencies": [
+    "test-driven-development",
+    "git-master",
+    "unit-test-fixer"
+  ],
+  "outputs": [
+    "src/",
+    "tests/"
+  ],
+  "parent": "codearts-flow-development",
+  "features": [
+    "TDD开发",
+    "自动衔接",
+    "问答恢复"
+  ]
+}

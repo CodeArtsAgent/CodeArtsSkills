@@ -1,0 +1,27 @@
+{
+  "name": "codearts-flow-exec-plan",
+  "description": "TDD development and batch execution. Execute the implementation plan in a TDD development loop, and ask about transitioning to subsequent phases when done.",
+  "version": "1.0.0",
+  "category": "sub-flow",
+  "triggers": [
+    "/codearts-flow-exec-plan",
+    "exec-plan",
+    "plan execution",
+    "TDD development"
+  ],
+  "dependencies": [
+    "test-driven-development",
+    "git-master",
+    "unit-test-fixer"
+  ],
+  "outputs": [
+    "src/",
+    "tests/"
+  ],
+  "parent": "codearts-flow-development",
+  "features": [
+    "tdd-development",
+    "auto-transition",
+    "question-recovery"
+  ]
+}

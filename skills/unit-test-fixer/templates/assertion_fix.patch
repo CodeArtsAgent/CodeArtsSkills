@@ -1,0 +1,108 @@
+# Assertion Fix Template
+
+## Problem
+Test assertion fails with unexpected value
+
+## Solution
+
+### Step 1: Analyze the Assertion
+
+Read the full error message:
+```
+Expected: actual_value == expected_value
+Actual: 42 vs 100
+```
+
+### Step 2: Determine the Fix
+
+Either:
+- **Option A**: Fix the test expectation (if implementation is correct)
+- **Option B**: Fix the implementation (if test expectation is correct)
+
+### Option A: Fix Test Expectation
+
+#### Before
+```cpp
+EXPECT_EQ(result, 100);  // Wrong expectation
+```
+
+#### After
+```cpp
+// Check actual implementation to determine correct value
+EXPECT_EQ(result, 42);  // Correct expectation based on implementation
+```
+
+### Option B: Fix Implementation
+
+If you determine the test expectation is correct, fix the implementation:
+
+#### Before
+```cpp
+int Calculate() {
+    return 100;  // Wrong implementation
+}
+```
+
+#### After
+```cpp
+int Calculate() {
+    return 42;  // Fixed to match expected value
+}
+```
+
+## Common Assertion Fixes
+
+### EXPECT_EQ (Equality)
+```cpp
+// Use when comparing two values
+EXPECT_EQ(actual, expected);
+```
+
+### EXPECT_NE (Not Equal)
+```cpp
+// Use when value should NOT equal
+EXPECT_NE(actual, not_expected);
+```
+
+### EXPECT_TRUE
+```cpp
+// Use when expression should be true
+EXPECT_TRUE(condition);
+```
+
+### EXPECT_FALSE
+```cpp
+// Use when expression should be false
+EXPECT_FALSE(condition);
+```
+
+### EXPECT_FLOAT_EQ / EXPECT_DOUBLE_EQ
+```cpp
+// Use for floating point comparisons with tolerance
+EXPECT_FLOAT_EQ(actual, expected);
+EXPECT_DOUBLE_EQ(actual, expected);
+```
+
+## Debugging Tips
+
+1. **Print actual values** before assertion:
+```cpp
+std::cout << "Actual: " << actual << std::endl;
+EXPECT_EQ(actual, expected);
+```
+
+2. **Use SCOPED_TRACE** to see call stack:
+```cpp
+TEST_F(TestFixture, TestMethod) {
+    SCOPED_TRACE("Debug info");
+    // test code
+}
+```
+
+3. **Check test setup** - ensure proper initialization:
+```cpp
+void TestFixture::SetUp() {
+    // Initialize all required members
+    value_ = GetCorrectValue();
+}
+```

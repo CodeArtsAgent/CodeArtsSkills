@@ -1,0 +1,35 @@
+{
+  "owner": "example-user",
+  "team": "云软件研发部",
+  "slug": "api-spec-designer",
+  "displayName": "API规范设计器",
+  "brief": "根据用户需求自动生成符合华为API Designer规范的Swagger YAML文件",
+  "description": "根据用户需求自动生成符合华为API Designer规范的Swagger YAML文件。**必须使用此技能的场景**：用户提到\"创建API\"、\"设计API\"、\"编写API\"、\"生成Swagger\"、\"生成OpenAPI\"、\"RESTful API\"、\"用户管理API\"、\"登录注册API\"、\"增删改查API\"、\"CRUD API\"、\"接口文档\"、\"API规范\"、\"API定义\"、\"YAML\"、\"YML\"、\"API\"、\"API示例\"等关键词时。无论用户是否明确提到\"Swagger\"或\"API Designer\"，都应调用此技能。",
+  "labels": [
+    "接口设计",
+    "OpenApi",
+    "Swagger",
+    "YAML",
+    "生成器",
+    "RESTful"
+  ],
+  "license": "HISL-2.0",
+  "lifecycleState": "DEVELOPING",
+  "type": "REGULATION",
+  "category": "rnd-arch-api",
+  "latest": {
+    "version": "1.1.0",
+    "publishedAt": 1777255200000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1776133800000
+    },
+    {
+      "version": "1.1.0",
+      "publishedAt": 1777255200000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

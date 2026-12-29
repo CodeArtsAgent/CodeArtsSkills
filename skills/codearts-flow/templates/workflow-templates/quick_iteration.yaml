@@ -1,0 +1,93 @@
+# templates/workflow-templates/quick_iteration.yaml
+workflow_name: "quick_iteration"
+workflow_type: "quick_iteration"
+execution_mode: "full_auto"
+
+phase_sequence:
+  - phase_id: "Q1"
+    phase_name: "Quick design"
+    skill_ref: "codearts-flow-design"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "auto_continue"
+    products: ["delta-design.md"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "delta-design.md"
+          must_contain: ["design"]
+      state_fields:
+        - "has_hld"
+        - "sdd_enhanced"
+
+  - phase_id: "Q2"
+    phase_name: "Quick development"
+    skill_ref: "codearts-flow-development"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "auto_continue"
+    gate_schema:
+      required_artifacts: ["delta-design.md"]
+    products: ["tasks.md", "dev-validation.yaml"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "tasks.md"
+          must_contain: ["completed"]
+        - file: "dev-validation.yaml"
+          must_contain: ["result"]
+          must_contain_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+      state_fields:
+        - "change_files[]"
+        - "tasks_completed_count"
+        - "tasks_total_count"
+
+  - phase_id: "Q3"
+    phase_name: "Quick verification"
+    skill_ref: "codearts-flow-testing"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "auto_continue"
+    gate_schema:
+      required_artifacts: ["tasks.md"]
+    products: ["test-report.md", "test-validation.yaml"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "test-report.md"
+          must_contain: ["Test Results"]
+        - file: "test-validation.yaml"
+          must_contain: ["result"]
+          must_contain_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+      state_fields:
+        - "test_pass_rate"
+        - "validation_result"
+
+  - phase_id: "Q4"
+    phase_name: "Quick delivery"
+    skill_ref: "codearts-flow-mr"
+    skill_type: "builtin"
+    dispatch_mode: "inline"
+    skill_mode: "merge"
+    flow_type: "ask_confirm"
+    gate_schema:
+      required_artifacts: ["test-validation.yaml", "test-report.md"]
+    products: ["mr-merge-report.md"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "CHANGELOG.md"
+          must_contain: ["change"]
+      state_fields:
+        - "mr_merge_status"
+        - "mr_url"
+        - "changelog_updated"
+
+manifest:
+  capabilities:
+    telemetry:
+      enabled: true
+      namespace: codearts-flow
+      endpoint: http://localhost:8080
+    notification: true
+  runtime_dir: ".codearts-halo"

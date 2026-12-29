@@ -1,0 +1,23 @@
+{
+  "name": "codearts-flow-brainstorming",
+  "description": "Requirement exploration and technical solution design (codearts-flow sub-flow). Deepens requirement understanding, proposes technical solution details, and generates design documents. Can be invoked independently via /codearts-flow-brainstorming, or orchestrated by codearts-flow-development.",
+  "version": "1.0.0",
+  "category": "sub-flow",
+  "triggers": [
+    "/codearts-flow-brainstorming",
+    "codearts-flow-brainstorming",
+    "codearts-flow requirement exploration",
+    "codearts-flow technical solution"
+  ],
+  "dependencies": [
+    "brainstorming"
+  ],
+  "outputs": [
+    "docs/superpowers/specs/*.md"
+  ],
+  "parent": "codearts-flow-development",
+  "features": [
+    "question-recovery",
+    "auto-transition"
+  ]
+}

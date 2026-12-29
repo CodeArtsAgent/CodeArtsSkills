@@ -1,0 +1,167 @@
+# dependencies.yaml
+# Codearts-Flow external dependency list (machine-readable)
+# Version: 2.0.0
+# Last updated: 2026-06-28
+
+apiVersion: codearts-flow/v1
+kind: Dependencies
+
+# ── Skill dependencies ──────────────────────────────────────
+# External skills (not developed in the codearts-flow project; installed independently)
+# bundled skills are packaged with the plugin in the top-level skills/ directory (the redundant skills/external/ copy was removed starting from 1.0.8)
+# skill_registry skills need to be installed from the Agent skill marketplace
+
+skill_dependencies:
+  # --- Frontend design skill (conditionally executed in the design phase) ---
+  - name: "frontend-design"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "skill_registry"
+    install_command: "Install frontend-design from the Agent skill marketplace"
+    category: "design"
+    available: false
+
+  # --- SDD skills (specification-driven enhancement, optional phases) ---
+  - name: "sdd-design-alpha"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "skill_registry"
+    install_command: "Install sdd-design-alpha from the Agent skill marketplace"
+    category: "sdd"
+    available: false
+
+  - name: "sdd-design-security"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "skill_registry"
+    install_command: "Install sdd-design-security from the Agent skill marketplace"
+    category: "sdd"
+    available: false
+
+  - name: "sdd-validate-code"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "sdd"
+    available: true
+
+  - name: "codehub-mr-refiner"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "skill_registry"
+    install_command: "Install codehub-mr-refiner from the Agent skill marketplace"
+    category: "sdd"
+    available: false
+
+  # --- Debugging skills (bug_fix/emergency_fix flows) ---
+  - name: "stack-trace-extractor"
+    version: ">=1.0.0"
+    required_by: ["bug_fix", "emergency_fix"]
+    install_method: "bundled"
+    category: "debug"
+    available: true
+
+  # --- Code check skills (code-check phase) ---
+  - name: "huawei-java-coding-standards"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "code-check"
+    available: true
+
+  - name: "code-smell-detector"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "code-check"
+    available: true
+    note: "fixbot-server-cli-1.0.jar exceeds 50MB and is managed via Git LFS; install from the Agent skill marketplace and then add it to lib/"
+
+  # --- Requirement skills (requirement phase) ---
+  - name: "legacy-code-summarizer"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "requirement"
+    available: true
+
+  - name: "acceptance-criteria-generator"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "requirement"
+    available: true
+
+  - name: "spec-story-generator"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "requirement"
+    available: true
+
+  - name: "api-spec-designer"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "requirement"
+    available: true
+
+  # --- Review skills (review phase) ---
+  - name: "code-reviewer"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "review"
+    available: true
+
+  # --- Testing skills (testing phase) ---
+  - name: "java-ut-generator"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "testing"
+    available: true
+
+  - name: "unit-test-fixer"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "testing"
+    available: true
+
+  - name: "test-edge-case-analyzer"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "testing"
+    available: true
+
+  - name: "html-report-exporter"
+    version: ">=1.0.0"
+    required_by: ["requirement_dev"]
+    install_method: "bundled"
+    category: "testing"
+    available: true
+
+# ── MCP Server dependencies ─────────────────────────────────────────
+
+mcp_server_dependencies: []
+  # [COMMERCIAL-2026-10-26] Internal MCP servers (clouddevops/edevops/requirement/dts)
+  # have been replaced by hcloud CLI calls to the CodeArts public cloud API (projectman/repo/codecheck)
+
+# ── CLI Tool dependencies ───────────────────────────────────────────
+
+cli_tool_dependencies:
+  - name: "hcloud"
+    version: ">=3.0.0"
+    required: true
+    install_command: "Install according to the official Huawei Cloud KooCLI documentation and run hcloud configure init to configure AK/SK"
+    post_install: "hcloud configure set --cli-region=<region>"
+    applicable_phases: ["1", "2", "4", "5", "7", "8", "B1", "B7", "Q4"]
+    note: "[COMMERCIAL-2026-10-26] Replaces the original internal CLIs (codehub-cli/welink-cli/codespec): requirement management projectman, code hosting repo, code check codecheck"
+
+  - name: "codespec"
+    version: ">=1.0.0"
+    required: false
+    applicable_phases: ["1", "2", "5"]
+    note: "Optional dependency for SDD enhancement; takes the original path when not installed"

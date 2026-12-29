@@ -142,6 +142,66 @@ The skill auto-detects whether required evaluation tools are installed and insta
 
 ---
 
+### CodeArts SDLC skills
+
+These 49 skills support requirements analysis, development, debugging, testing and review in CodeArts Agent. Select a skill by its directory name.
+
+**Try a standalone skill**
+
+```bash
+npx skills add https://github.com/CodeArtsAgent/CodeArtsSkills --skill verification-before-completion
+```
+
+Restart the agent and ask it to verify the latest change, run the relevant checks and show the evidence before reporting success. Review the selected skill and its prerequisites before allowing access to a repository or cloud account.
+
+**Skill directory**
+
+#### Planning and specifications
+
+[`acceptance-criteria-generator`](skills/acceptance-criteria-generator/SKILL.md), [`api-spec-designer`](skills/api-spec-designer/SKILL.md), [`spec-story-generator`](skills/spec-story-generator/SKILL.md), [`sdd-validate-code`](skills/sdd-validate-code/SKILL.md), [`writing-plans`](skills/writing-plans/SKILL.md)
+
+#### Workflow orchestration
+
+[`codearts-dynamic-orchestrator`](skills/codearts-dynamic-orchestrator/SKILL.md), [`req-flow2`](skills/req-flow2/SKILL.md), [`codearts-flow`](skills/codearts-flow/SKILL.md), [`codearts-flow-compose`](skills/codearts-flow-compose/SKILL.md), [`codearts-flow-dry-run`](skills/codearts-flow-dry-run/SKILL.md), [`codearts-flow-telemetry`](skills/codearts-flow-telemetry/SKILL.md)
+
+#### Development phases
+
+[`codearts-flow-archive`](skills/codearts-flow-archive/SKILL.md), [`codearts-flow-brainstorming`](skills/codearts-flow-brainstorming/SKILL.md), [`codearts-flow-code-check`](skills/codearts-flow-code-check/SKILL.md), [`codearts-flow-design`](skills/codearts-flow-design/SKILL.md), [`codearts-flow-development`](skills/codearts-flow-development/SKILL.md), [`codearts-flow-doc-init`](skills/codearts-flow-doc-init/SKILL.md), [`codearts-flow-exec-plan`](skills/codearts-flow-exec-plan/SKILL.md), [`codearts-flow-mr`](skills/codearts-flow-mr/SKILL.md), [`codearts-flow-requirement`](skills/codearts-flow-requirement/SKILL.md), [`codearts-flow-review`](skills/codearts-flow-review/SKILL.md), [`codearts-flow-testing`](skills/codearts-flow-testing/SKILL.md), [`codearts-flow-write-plan`](skills/codearts-flow-write-plan/SKILL.md)
+
+#### Defect investigation and fixes
+
+[`bug-fix-summary`](skills/bug-fix-summary/SKILL.md), [`cross-repo-issue-relevance-analysis`](skills/cross-repo-issue-relevance-analysis/SKILL.md), [`dynamic-root-cause-localization`](skills/dynamic-root-cause-localization/SKILL.md), [`fix-build-command`](skills/fix-build-command/SKILL.md), [`issue-analysis`](skills/issue-analysis/SKILL.md), [`issue-download`](skills/issue-download/SKILL.md), [`issue-reproduction`](skills/issue-reproduction/SKILL.md), [`patch-generation`](skills/patch-generation/SKILL.md), [`stack-trace-extractor`](skills/stack-trace-extractor/SKILL.md), [`static-root-cause-localization`](skills/static-root-cause-localization/SKILL.md)
+
+#### Review and testing
+
+[`code-reviewer`](skills/code-reviewer/SKILL.md), [`code-smell-detector`](skills/code-smell-detector/SKILL.md), [`huawei-java-coding-standards`](skills/huawei-java-coding-standards/SKILL.md), [`java-ut-generator`](skills/java-ut-generator/SKILL.md), [`test-driven-development`](skills/test-driven-development/SKILL.md), [`test-edge-case-analyzer`](skills/test-edge-case-analyzer/SKILL.md), [`unit-test-fixer`](skills/unit-test-fixer/SKILL.md), [`verification-before-completion`](skills/verification-before-completion/SKILL.md)
+
+#### Project context and implementation
+
+[`codebase-structure`](skills/codebase-structure/SKILL.md), [`html-report-exporter`](skills/html-report-exporter/SKILL.md), [`image-analyze-improvement`](skills/image-analyze-improvement/SKILL.md), [`legacy-code-summarizer`](skills/legacy-code-summarizer/SKILL.md), [`ng-devui-practices`](skills/ng-devui-practices/SKILL.md), [`obsidian-search`](skills/obsidian-search/SKILL.md), [`subagent-driven-development`](skills/subagent-driven-development/SKILL.md), [`vue-devui-practices`](skills/vue-devui-practices/SKILL.md)
+
+#### Workflow prerequisites
+
+- The workflow skills coordinate other skills by name. Check the project’s available skills and [dependency list](skills/codearts-flow/dependencies.yaml) before starting a multi-stage run. Native Python helpers, Bash scripts and Java tools have their own prerequisites. Windows users need Git Bash or WSL for shell helpers.
+- The dynamic orchestrator and `/req-flow2` expect a compatible Halo engine installed separately. The [five-stage workflow](skills/req-flow2/workflow/req-flow2/workflow.yaml) covers requirements, design, implementation, merge request creation and merge review. To register it, run the following from a checkout with a compatible engine. Replace the example path with the engine’s workflow directory. Review any existing workflow with the same name before installing.
+
+```bash
+node skills/req-flow2/workflow/req-flow2/install.js install --dir "/path/to/engine/workflow"
+```
+
+- The optional Story publishing step references `codearts-req-workitem`. Cloud operations also need the appropriate CLI configuration, permissions and project context. Development and merge request creation can advance automatically. Use a sandbox for the first run and review approval settings before enabling writes.
+- Provide authorized local copies of any required standards and external tools. Java rule lookup requires a separately supplied PDF. Java formatting can use a locally installed `google-java-format-*-all-deps.jar` in the patch skill’s scripts directory. Some checks need additional tools such as FixBot or JaCoCo.
+
+#### Distribution notes
+
+This collection contains skill sources and workflow definitions. It excludes the commercial engine, packaged binaries, installation records and local IDE configuration. The supplied engine archive did not match its accompanying checksum. Obtain a verified engine separately before using engine-dependent features.
+
+Internal addresses and personal identifiers have been removed or replaced with examples. Telemetry export has no default destination. Review any project-level override before use. The public edition also repairs YAML quoting and workflow path resolution, uses portable Bash headers and replaces the Java standards summary with a local lookup guide.
+
+Keep the licenses and attribution supplied with each skill. Some directories carry Huawei Inner Source License V2.0. Others designate MIT in their metadata. For `codearts-flow`, the included LICENSE.md identifies MIT while _meta.json identifies HISL-2.0. Both statements are preserved for review. No additional license is assigned to files without an explicit grant.
+
+---
+
 ## License
 
-MIT
+MIT. For the SDLC collection, see the per-skill terms and [distribution notes](#distribution-notes).

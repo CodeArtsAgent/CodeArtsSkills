@@ -1,0 +1,23 @@
+{
+  "name": "codearts-flow-write-plan",
+  "description": "Create the implementation plan and break down tasks. Create a bite-sized task plan and break down the implementation steps.",
+  "version": "1.0.0",
+  "category": "sub-flow",
+  "triggers": [
+    "/codearts-flow-write-plan",
+    "write-plan",
+    "plan authoring",
+    "implementation plan"
+  ],
+  "dependencies": [
+    "writing-plans"
+  ],
+  "outputs": [
+    "docs/plans/*.md"
+  ],
+  "parent": "codearts-flow-development",
+  "features": [
+    "bug-fix-skip-brainstorming",
+    "question-recovery"
+  ]
+}

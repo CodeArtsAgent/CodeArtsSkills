@@ -1,0 +1,68 @@
+{
+  "skill_name": "codearts-flow-doc-init",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow-doc-init",
+      "should_trigger": true,
+      "expected_output": "Start documentation initialization",
+      "expectations": [
+        "Agent triggers codearts-flow-doc-init skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/codearts-flow:doc-init",
+      "should_trigger": true,
+      "expected_output": "Trigger documentation initialization",
+      "expectations": [
+        "Agent triggers codearts-flow-doc-init skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "document initialization",
+      "should_trigger": true,
+      "expected_output": "Initialize project documentation",
+      "expectations": [
+        "Agent triggers codearts-flow-doc-init skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "initialize project documents",
+      "should_trigger": true,
+      "expected_output": "Initialize project documentation structure",
+      "expectations": [
+        "Agent triggers codearts-flow-doc-init skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "generate a document skeleton",
+      "should_trigger": true,
+      "expected_output": "Generate documentation skeleton",
+      "expectations": [
+        "Agent triggers codearts-flow-doc-init skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-doc-init",
+      "expectations": [
+        "Agent does not trigger codearts-flow-doc-init skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-doc-init",
+      "expectations": [
+        "Agent does not trigger codearts-flow-doc-init skill"
+      ]
+    }
+  ]
+}

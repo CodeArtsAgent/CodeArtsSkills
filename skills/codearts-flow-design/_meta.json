@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-design",
+  "displayName": "Codearts Flow Design",
+  "brief": "Design phase skill; analyzes the existing architecture, generates the technical solution, and updates the architecture document.",
+  "description": "**Prerequisites:**\n\n- Requirement analysis completed\n- Architecture documentation exists\n\n**Features:**\n\n- Analyze existing architecture\n- Generate technical solution\n- Update architecture documents\n\n**Scenarios:**\n\n- /codearts-flow:design trigger\n- Technical design phase",
+  "labels": ["codearts-flow", "design", "architecture", "hld", "lld"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "design",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

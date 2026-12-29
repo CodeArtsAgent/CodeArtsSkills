@@ -1,0 +1,23 @@
+{
+  "name": "codearts-flow-brainstorming",
+  "description": "需求探索、技术方案设计（codearts-flow 子流程）。深化需求理解，提出技术方案细节，生成设计文档。可通过 /codearts-flow-brainstorming 独立调用，或被 codearts-flow-development 编排调用。",
+  "version": "1.0.0",
+  "category": "子流程",
+  "triggers": [
+    "/codearts-flow-brainstorming",
+    "codearts-flow-brainstorming",
+    "codearts-flow 需求探索",
+    "codearts-flow 技术方案"
+  ],
+  "dependencies": [
+    "brainstorming"
+  ],
+  "outputs": [
+    "docs/superpowers/specs/*.md"
+  ],
+  "parent": "codearts-flow-development",
+  "features": [
+    "问答恢复",
+    "自动衔接"
+  ]
+}

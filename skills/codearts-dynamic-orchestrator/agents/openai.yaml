@@ -1,0 +1,10 @@
+interface:
+  display_name: "Dynamic Orchestrator"
+  short_description: "Dynamically orchestrate the requirement-dev flow: trimming / parallel / multi-agent"
+  icon_small: "./assets/"
+  icon_large: "./assets/"
+  brand_color: "#3B82F6"
+  default_prompt: "Use $codearts-dynamic-orchestrator to derive a customized orchestration for change <change_name>."
+
+policy:
+  allow_implicit_invocation: true

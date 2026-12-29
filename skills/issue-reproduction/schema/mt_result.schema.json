@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MetamorphicReproductionResult",
+  "description": "Schema for recording the final metamorphic-testing-based reproduction decision for a defect.",
+  "type": "object",
+  "required": [
+    "issue_name",
+    "mr_id",
+    "reproduction_status",
+    "analysis"
+  ],
+  "properties": {
+    "issue_name": {
+      "type": "string",
+      "description": "Logical identifier for this metamorphic testing run, typically the issue number or issue name."
+    },
+    "mr_id": {
+      "type": "string",
+      "description": "Identifier of the metamorphic relation (MR) being evaluated."
+    },
+    "reproduction_status": {
+      "type": "string",
+      "enum": ["REPRODUCED", "NOT_REPRODUCED", "INCONCLUSIVE"],
+      "description": "Final reproduction decision derived from metamorphic testing."
+    },
+    "metric_name": {
+      "type": "string",
+      "description": "Name of the metric used to compare the base run (v0) and mutated runs (vi), if applicable."
+    },
+    "metric_v0": {
+      "type": ["number", "string", "boolean", "null"],
+      "description": "Metric value for the base run (v0), as determined by the agent."
+    },
+    "metric_vi": {
+      "type": ["number", "string", "boolean", "null"],
+      "description": "Metric value for the mutated run (vi), as determined by the agent."
+    },
+    "analysis": {
+      "type": "string",
+      "description": "Natural-language explanation or key evidence supporting the final reproduction_status."
+    }
+  },
+  "additionalProperties": false
+}

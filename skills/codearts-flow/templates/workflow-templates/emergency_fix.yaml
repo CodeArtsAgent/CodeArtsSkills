@@ -1,0 +1,74 @@
+# templates/workflow-templates/emergency_fix.yaml
+workflow_name: "emergency_fix"
+workflow_type: "emergency_fix"
+execution_mode: "full_auto"
+
+phase_sequence:
+  - phase_id: "E1"
+    phase_name: "Emergency localization"
+    skill_ref: "stack-trace-extractor"
+    skill_type: "external"
+    dispatch_mode: "subagent"
+    flow_type: "auto_continue"
+    # Note: error_log is external input (error log/ticket), not under the codespec directory, so it is not used as a gate check item
+    # Inside the skill, Step 1 should check whether the error log exists (by asking the user or checking the project directory)
+    products: ["bug-analysis.md"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "bug-analysis.md"
+          must_contain: ["root cause", "cause"]
+      state_fields:
+        - "bug_root_cause"
+        - "dts_number"
+
+  - phase_id: "E2"
+    phase_name: "Emergency fix"
+    skill_ref: "codearts-flow-development"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "auto_continue"
+    gate_schema:
+      required_artifacts: ["bug-analysis.md"]
+    products: ["tasks.md", "dev-validation.yaml"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "tasks.md"
+          must_contain: ["completed"]
+        - file: "dev-validation.yaml"
+          must_contain: ["result"]
+          must_contain_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+      state_fields:
+        - "change_files[]"
+        - "fix_approach"
+
+  - phase_id: "E3"
+    phase_name: "Emergency verification"
+    skill_ref: "codearts-flow-testing"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "ask_confirm"
+    gate_schema:
+      required_artifacts: ["tasks.md"]
+    products: ["test-report.md", "test-validation.yaml"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "test-report.md"
+          must_contain: ["Test Results"]
+        - file: "test-validation.yaml"
+          must_contain: ["result"]
+          must_contain_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+      state_fields:
+        - "test_pass_rate"
+        - "validation_result"
+
+manifest:
+  capabilities:
+    telemetry:
+      enabled: true
+      namespace: codearts-flow
+      endpoint: http://localhost:8080
+    notification: true
+  runtime_dir: ".codearts-halo"

@@ -1,0 +1,139 @@
+# Mock Setup Fix Template
+
+## Problem
+Mock function not called or called wrong number of times
+
+## Common Issues
+
+### Issue 1: Mock not created
+
+#### Before
+```cpp
+class TestFixture : public ::testing::Test {
+protected:
+    MockClass* mock_;  // Never initialized!
+};
+```
+
+#### After
+```cpp
+class TestFixture : public ::testing::Test {
+protected:
+    void SetUp() override {
+        mock_ = new MockClass();
+    }
+    void TearDown() override {
+        delete mock_;
+    }
+    MockClass* mock_;
+};
+```
+
+### Issue 2: Wrong expectation count
+
+#### Before
+```cpp
+EXPECT_CALL(*mock_, Method(_)).Times(0);  // Expecting no calls
+// But code actually calls Method once
+```
+
+#### After
+```cpp
+EXPECT_CALL(*mock_, Method(_)).Times(1);  // Correct expectation
+```
+
+### Issue 3: Missing WillOnce/WillRepeatedly
+
+#### Before
+```cpp
+EXPECT_CALL(*mock_, GetValue(_))
+    .Times(2);
+// No return value specified - undefined behavior!
+```
+
+#### After
+```cpp
+EXPECT_CALL(*mock_, GetValue(_))
+    .Times(2)
+    .WillOnce(Return(100))
+    .WillOnce(Return(200));
+```
+
+### Issue 4: Mock call not triggered
+
+#### Before
+```cpp
+TEST_F(TestFixture, TestMethod) {
+    EXPECT_CALL(*mock_, Callback(_)).Times(1);
+
+    component_->DoSomething();  // Does not call Callback
+}
+```
+
+#### After
+```cpp
+TEST_F(TestFixture, TestMethod) {
+    // Verify the method actually triggers the callback
+    EXPECT_CALL(*mock_, Callback(_)).Times(1);
+
+    component_->DoSomething();  // Now triggers Callback
+    // OR check if DoSomething has an async mechanism
+}
+```
+
+## Mock Best Practices
+
+### 1. Always use NiceMock or StrictMock appropriately
+
+```cpp
+// NiceMock - warnings instead of failures
+#include <gmock/gmock-nice-strict.h>
+using testing::NiceMock;
+
+NiceMock<MockClass>* mock_;
+
+// StrictMock - immediate failure on unexpected calls
+using testing::StrictMock;
+```
+
+### 2. Set up expectations before action
+
+```cpp
+TEST_F(TestFixture, TestMethod) {
+    // 1. Set up expectations FIRST
+    EXPECT_CALL(*mock_, Method(_)).WillOnce(Return(value));
+
+    // 2. Then trigger the action
+    result = component_->Method();
+}
+```
+
+### 3. Use .IgnoreExtra() when appropriate
+
+```cpp
+// Ignore unexpected parameters
+EXPECT_CALL(*mock_, Method(_)).IgnoreExtra();
+```
+
+### 4. Check mock call order with InSequence
+
+```cpp
+TEST_F(TestFixture, TestOrderedCalls) {
+    InSequence seq;
+
+    EXPECT_CALL(*mock_, First());
+    EXPECT_CALL(*mock_, Second());
+    EXPECT_CALL(*mock_, Third());
+
+    // Now calls must be in this order
+}
+```
+
+### 5. Use Invoke for custom behavior
+
+```cpp
+EXPECT_CALL(*mock_, GetValue(_))
+    .WillOnce(Invoke([](int param) {
+        return param * 2;
+    }));
+```
