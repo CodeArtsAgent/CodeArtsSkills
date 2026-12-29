@@ -1,0 +1,32 @@
+apiVersion: "codearts-flow.dev/v1"
+kind: SubagentManifest
+metadata:
+  name: "{name}"
+  display_name: "{auto-derived from name}"   # Automatically derived from name; do not ask the user
+  version: "1.0.0"                           # Default value; do not ask the user
+  team: "local"                              # Default value; do not ask the user
+  description: "{description}"
+spec:
+  skill_ref: "{name}"
+  skill_type: "subagent"
+  isolation: "none"                   # Phase 1 defaults to none; Phase 2 supports worktree
+  definition_path: "definition.md"    # Relative to the directory where the manifest resides
+  # model: "{model}"                  # Optional; write it when the definition.md frontmatter has model, otherwise delete this line (inherit the orchestrator model at runtime)
+  phase_bindings:
+    - mode: "insert"                  # insert or replace
+      after_phase: 1                  # When insert: after which phase to insert
+      # target_phase: "3"             # When replace: which phase to replace
+      assigned_phase: "1.1"           # Automatically calculated (increments when sub-phases already exist under the same after_phase)
+      phase_name: "{phase_name}"      # Automatically derived from description
+  input_contract:
+    requires:
+      - name: "state.yaml"
+        required: true
+      - name: "{preceding artifact name}"           # Automatically derived from the products of the previous phase
+        required: true
+  output_contract:
+    artifacts:
+      - "{name}-report.md"           # Automatically generated based on the subagent name
+    state_updates:
+      - field: "currentPhase"
+        value: "{assigned_phase}"

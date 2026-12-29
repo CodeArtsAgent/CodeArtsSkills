@@ -1,0 +1,22 @@
+# templates/workflow-keywords.yaml
+# Used for implicit trigger recognition in main skill Step 0
+keyword_mappings:
+  - workflow_type: "requirement_dev"
+    keywords: ["requirement development", "new feature", "requirement analysis", "SR", "RR", "FE"]
+    ticket_patterns: ["^SR\\d+", "^RR\\d+", "^FE\\d+"]
+
+  - workflow_type: "bug_fix"
+    keywords: ["bug fix", "issue fix", "defect fix", "DTS", "BUG", "locate the issue"]
+    ticket_patterns: ["^DTS\\d+", "^BUG\\d+"]
+
+  - workflow_type: "quick_iteration"
+    keywords: ["quick iteration", "quick development", "quick release", "simplified flow"]
+    ticket_patterns: []
+
+  - workflow_type: "emergency_fix"
+    keywords: ["emergency fix", "emergency release", "hotfix", "production issue", "emergency"]
+    ticket_patterns: []
+
+  - workflow_type: "frontend_dev"
+    keywords: ["frontend development", "frontend UI", "page development", "UI development", "Vue development", "React development", "frontend"]
+    ticket_patterns: []

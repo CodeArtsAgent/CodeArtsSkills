@@ -1,0 +1,59 @@
+{
+  "skill_name": "codearts-flow-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow:review",
+      "should_trigger": true,
+      "expected_output": "Start review phase",
+      "expectations": [
+        "Agent triggers codearts-flow-review skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "review",
+      "should_trigger": true,
+      "expected_output": "Trigger code review phase",
+      "expectations": [
+        "Agent triggers codearts-flow-review skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "code review",
+      "should_trigger": true,
+      "expected_output": "Execute code review",
+      "expectations": [
+        "Agent triggers codearts-flow-review skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "MR review",
+      "should_trigger": true,
+      "expected_output": "Review merge request",
+      "expectations": [
+        "Agent triggers codearts-flow-review skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-review",
+      "expectations": [
+        "Agent does not trigger codearts-flow-review skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-review",
+      "expectations": [
+        "Agent does not trigger codearts-flow-review skill"
+      ]
+    }
+  ]
+}

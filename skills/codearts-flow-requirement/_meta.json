@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-requirement",
+  "displayName": "Codearts Flow Requirement",
+  "brief": "Requirement analysis phase skill; obtains requirement details from requirement-mcp-server, generates acceptance criteria, and updates the product document.",
+  "description": "**Prerequisites:**\n\n- Requirement ticket number available\n- MCP server configured\n\n**Features:**\n\n- Fetch requirement details from MCP\n- Generate acceptance criteria\n- Update product documentation\n\n**Scenarios:**\n\n- /codearts-flow:requirement trigger\n- Requirement analysis phase",
+  "labels": ["codearts-flow", "requirement", "acceptance-criteria", "product-doc"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "requirement",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

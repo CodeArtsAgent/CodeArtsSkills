@@ -1,0 +1,68 @@
+{
+  "skill_name": "codearts-flow-exec-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow-exec-plan",
+      "should_trigger": true,
+      "expected_output": "Start plan execution phase",
+      "expectations": [
+        "Agent triggers codearts-flow-exec-plan skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "exec-plan",
+      "should_trigger": true,
+      "expected_output": "Trigger plan execution",
+      "expectations": [
+        "Agent triggers codearts-flow-exec-plan skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "plan execution",
+      "should_trigger": true,
+      "expected_output": "Execute implementation plan",
+      "expectations": [
+        "Agent triggers codearts-flow-exec-plan skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "TDD development",
+      "should_trigger": true,
+      "expected_output": "Start TDD development cycle",
+      "expectations": [
+        "Agent triggers codearts-flow-exec-plan skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "execute the implementation plan",
+      "should_trigger": true,
+      "expected_output": "Execute implementation plan",
+      "expectations": [
+        "Agent triggers codearts-flow-exec-plan skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-exec-plan",
+      "expectations": [
+        "Agent does not trigger codearts-flow-exec-plan skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-exec-plan",
+      "expectations": [
+        "Agent does not trigger codearts-flow-exec-plan skill"
+      ]
+    }
+  ]
+}

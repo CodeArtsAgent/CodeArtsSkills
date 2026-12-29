@@ -1,0 +1,242 @@
+{
+  "null_pointer": {
+    "regex": "Expected:.*!=.*nullptr.*Actual:.*nullptr",
+    "category": "null_pointer",
+    "severity": "high",
+    "fix_template": "null_pointer",
+    "description": "Null pointer dereference detected in test",
+    "frameworks": ["gtest"]
+  },
+  "assertion_failure": {
+    "regex": "Expected: (.*) Actual: (.*)",
+    "category": "assertion",
+    "severity": "high",
+    "fix_template": "assertion",
+    "description": "GTest assertion failure",
+    "frameworks": ["gtest"]
+  },
+  "junit_assertion_failure": {
+    "regex": "expected:.*but was:|expected: <(.*)> but was: <(.*)>",
+    "category": "assertion",
+    "severity": "high",
+    "fix_template": "assertion",
+    "description": "JUnit assertion failure",
+    "frameworks": ["junit", "junit5", "testng"]
+  },
+  "junit_assertion_error": {
+    "regex": "AssertionError|java\\.lang\\.AssertionError",
+    "category": "assertion",
+    "severity": "high",
+    "fix_template": "assertion",
+    "description": "JUnit assertion error",
+    "frameworks": ["junit", "junit5"]
+  },
+  "junit_null_pointer": {
+    "regex": "java\\.lang\\.NullPointerException",
+    "category": "null_pointer",
+    "severity": "high",
+    "fix_template": "null_pointer",
+    "description": "NullPointerException in JUnit test",
+    "frameworks": ["junit", "junit5"]
+  },
+  "junit_no_tests_found": {
+    "regex": "No tests found|No tests were executed",
+    "category": "fixture",
+    "severity": "high",
+    "fix_template": "test_fixture",
+    "description": "No JUnit tests found",
+    "frameworks": ["junit", "junit5"]
+  },
+  "assertion_eq": {
+    "regex": "EXPECT_EQ.*Expected:.*Actual:",
+    "category": "assertion",
+    "severity": "high",
+    "fix_template": "assertion",
+    "description": "EXPECT_EQ assertion failure",
+    "frameworks": ["gtest"]
+  },
+  "assertion_ne": {
+    "regex": "EXPECT_NE.*Expected:.*Actual:",
+    "category": "assertion",
+    "severity": "high",
+    "fix_template": "assertion",
+    "description": "EXPECT_NE assertion failure",
+    "frameworks": ["gtest"]
+  },
+  "assertion_true": {
+    "regex": "EXPECT_TRUE.*Actual: false",
+    "category": "assertion",
+    "severity": "high",
+    "fix_template": "assertion",
+    "description": "EXPECT_TRUE assertion failure",
+    "frameworks": ["gtest"]
+  },
+  "assertion_false": {
+    "regex": "EXPECT_FALSE.*Actual: true",
+    "category": "assertion",
+    "severity": "high",
+    "fix_template": "assertion",
+    "description": "EXPECT_FALSE assertion failure",
+    "frameworks": ["gtest"]
+  },
+  "mock_not_called": {
+    "regex": "Mock function.*not called|Expected call.*never executed",
+    "category": "mock",
+    "severity": "high",
+    "fix_template": "mock_setup",
+    "description": "Mock function was not called",
+    "frameworks": ["gtest"]
+  },
+  "mock_called_wrong_times": {
+    "regex": "Mock function called (\\d+) times.*expected (\\d+)|Expected call.*tried (\\d+) times",
+    "category": "mock",
+    "severity": "high",
+    "fix_template": "mock_setup",
+    "description": "Mock function called incorrect number of times",
+    "frameworks": ["gtest"]
+  },
+  "junit_exception": {
+    "regex": "java\\.lang\\.(Exception|Error|NullPointerException|IllegalArgumentException|IndexOutOfBoundsException)",
+    "category": "exception",
+    "severity": "high",
+    "fix_template": "exception",
+    "description": "Java exception in JUnit test",
+    "frameworks": ["junit", "junit5"]
+  },
+  "junit_before": {
+    "regex": "@Before|setUp\\(\\) failed",
+    "category": "fixture",
+    "severity": "high",
+    "fix_template": "test_fixture",
+    "description": "JUnit @Before setup method failed",
+    "frameworks": ["junit", "junit5"]
+  },
+  "junit_after": {
+    "regex": "@After|tearDown\\(\\) failed",
+    "category": "fixture",
+    "severity": "high",
+    "fix_template": "test_fixture",
+    "description": "JUnit @After teardown method failed",
+    "frameworks": ["junit", "junit5"]
+  },
+  "junit_beforeclass": {
+    "regex": "@BeforeClass|static setUp\\(\\) failed",
+    "category": "fixture",
+    "severity": "high",
+    "fix_template": "test_fixture",
+    "description": "JUnit @BeforeClass setup failed",
+    "frameworks": ["junit", "junit5"]
+  },
+  "junit_timeout": {
+    "regex": "@Test timeout|Execution timeout|test timed out",
+    "category": "async",
+    "severity": "medium",
+    "fix_template": "async",
+    "description": "JUnit test timeout",
+    "frameworks": ["junit", "junit5"]
+  },
+  "junit_assumption": {
+    "regex": "AssumptionViolatedException|test assumption failed",
+    "category": "assertion",
+    "severity": "medium",
+    "fix_template": "assertion",
+    "description": "JUnit assumption failed",
+    "frameworks": ["junit", "junit5"]
+  },
+  "segmentation_fault": {
+    "regex": "Segmentation fault|SIGSEGV|SIGABRT",
+    "category": "null_pointer",
+    "severity": "critical",
+    "fix_template": "null_pointer",
+    "description": "Segmentation fault in test",
+    "frameworks": ["gtest"]
+  },
+  "test_fixture_failure": {
+    "regex": "Failed to set up test fixture|failed to initialize|FATAL",
+    "category": "fixture",
+    "severity": "high",
+    "fix_template": "test_fixture",
+    "description": "Test fixture setup failed",
+    "frameworks": ["gtest"]
+  },
+  "memory_leak": {
+    "regex": "Memory leak|heap-use-after-free|invalid-free",
+    "category": "memory",
+    "severity": "high",
+    "fix_template": "memory",
+    "description": "Memory leak or use-after-free detected",
+    "frameworks": ["gtest"]
+  },
+  "async_timeout": {
+    "regex": "timeout|timed out|deadline exceeded|deadline",
+    "category": "async",
+    "severity": "medium",
+    "fix_template": "async",
+    "description": "Async operation timeout",
+    "frameworks": ["gtest"]
+  },
+  "permission_denied": {
+    "regex": "Permission denied|Access denied|EACCES",
+    "category": "resource",
+    "severity": "medium",
+    "fix_template": "resource",
+    "description": "Permission denied accessing resource",
+    "frameworks": ["gtest", "junit", "junit5"]
+  },
+  "file_not_found": {
+    "regex": "File not found|ENOENT|cannot find",
+    "category": "resource",
+    "severity": "medium",
+    "fix_template": "resource",
+    "description": "File not found error",
+    "frameworks": ["gtest", "junit", "junit5"]
+  },
+  "test_compile_error": {
+    "regex": "error:.*test|test.*error:",
+    "category": "compilation",
+    "severity": "high",
+    "fix_template": "compilation",
+    "description": "Test compilation error",
+    "frameworks": ["gtest"]
+  },
+  "junit_compile_error": {
+    "regex": "error:.*cannot find symbol|error: package.*does not exist",
+    "category": "compilation",
+    "severity": "high",
+    "fix_template": "compilation",
+    "description": "Java compilation error in test",
+    "frameworks": ["junit", "junit5"]
+  },
+  "undefined_reference": {
+    "regex": "undefined reference to.*test",
+    "category": "compilation",
+    "severity": "high",
+    "fix_template": "compilation",
+    "description": "Undefined reference in test",
+    "frameworks": ["gtest"]
+  },
+  "exception_thrown": {
+    "regex": "throw|exception|terminating|uncaught",
+    "category": "exception",
+    "severity": "critical",
+    "fix_template": "exception",
+    "description": "Exception thrown in test",
+    "frameworks": ["gtest"]
+  },
+  "death_test": {
+    "regex": "death test|aborted|SIGABRT",
+    "category": "death",
+    "severity": "high",
+    "fix_template": "death_test",
+    "description": "Death test failure",
+    "frameworks": ["gtest"]
+  },
+  "input_mode_required": {
+    "regex": "need to input text|add file to chat|please provide file|please enter|file input|text input|\u9700\u8981\u8f93\u5165\u6587\u672c|\u6dfb\u52a0\u6587\u4ef6\u5230\u804a\u5929|\u8bf7\u63d0\u4f9b\u6587\u4ef6|\u8bf7\u8f93\u5165|\u6587\u4ef6\u8f93\u5165|\u6587\u672c\u8f93\u5165",
+    "category": "input",
+    "severity": "high",
+    "fix_template": "input_mode",
+    "description": "User needs to input text or add files to chat",
+    "frameworks": ["general"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "spec-story-generator",
+  "displayName": "User Story Generator",
+  "brief": "Receives vague business requirements, user feedback, or feature descriptions and transforms them into standard Agile User Stories compliant with **INVEST principles**.",
+  "description": "Creates clear and concise user stories, combining user story formatting with acceptance criteria styles, to translate user requirements into executable development tasks. It focuses on outcomes, ensures consensus between product and engineering teams, and provides testable solutions. Use Cases: 1. Translating user requirements into development work; 2. Backlog grooming and sprint planning; 3. Communicating value to engineering and design teams; 4. Ensuring testable acceptance criteria exist prior to development.",
+  "labels": [
+    "User Stories",
+    "Feature Description",
+    "INVEST",
+    "Acceptance Criteria"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-req-definition",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1739846400000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1739846400000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

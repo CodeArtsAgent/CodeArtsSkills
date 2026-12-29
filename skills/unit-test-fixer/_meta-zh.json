@@ -1,0 +1,32 @@
+{
+  "owner": "example-user",
+  "team": "云软件研发部",
+  "slug": "unit-test-fixer",
+  "displayName": "单元测试修复器",
+  "brief": "自动诊断并修复常见的单元测试失败，包括断言失败、空指针异常、Mock配置错误和测试基础设施问题。",
+  "description": "**前置条件:**\\n\\n- 已安装测试框架 (JUnit, JUnit5, TestNG 或 GTest)\\n- 可访问测试源代码和构建配置\\n- 了解测试失败症状\\n\\n**功能特性:**\\n\\n- 诊断并修复测试中的空指针异常\\n- 修复断言失败和期望/实际不匹配\\n- 解决Mock配置错误\\n- 修复依赖注入失败\\n- 处理异步测试竞态条件\\n- 修复测试代码中的内存泄漏\\n- 支持多种框架：GTest, JUnit, JUnit5, TestNG\\n\\n**使用场景:**\\n\\n- 修复Java项目中的单元测试失败\\n- 修复C++项目中的单元测试失败\\n- 解决测试设置中的NPE\\n- 修复Mock未调用错误",
+  "labels": [
+    "单元测试",
+    "修复",
+    "junit",
+    "gtest",
+    "testng",
+    "mock",
+    "断言"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-testing-ut",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1774268593
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1774268593
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

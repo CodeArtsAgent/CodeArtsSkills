@@ -1,0 +1,29 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "test-edge-case-analyzer",
+  "displayName": "Test Edge Case Analyzer",
+  "brief": "Deep scan business code branch paths to identify and recommend extreme boundary test scenarios easily missed by developers.",
+  "description": "## Overview\n\nThis skill performs deep scanning of business code branch paths, automatically identifying and recommending extreme boundary test scenarios that developers often overlook. It generates structured JSON test reports to help developers build more robust and comprehensive test cases.\n\n## Features\n\n- **Improve Test Coverage**: Automatically discover extreme boundary scenarios that are difficult to cover in traditional testing\n- **Reduce Production Bugs**: Improve system stability by proactively discovering and fixing boundary condition issues\n- **Increase Development Efficiency**: Auto-generate test cases, reducing manual boundary testing time\n- **Unified Testing Standards**: Provide structured boundary test analysis methods and report formats\n- **Enhanced Code Quality**: Improve code robustness through comprehensive boundary test verification\n\n## Supported Test Dimensions\n\n| Dimension | Scenarios | Test Method |\n| :--- | :--- | :--- |\n| **Data Boundary** | Extreme values, null values, type errors | Parameter mutation + Assert exceptions |\n| **Time Boundary** | Leap years, daylight saving time, time rollback | Mock Clock / ZonedDateTime |\n| **Configuration Boundary** | Feature switches, environment variables | System.setProperty + cleanup |\n| **Serialization Boundary** | Missing fields, illegal values, recursive nesting | JSON deserialization + Exception catching |\n| **Logic Combinations** | Multi-condition branches uncovered | Decision table + Coverage tools |\n| **Event Mechanism** | Event dispatch, listener effectiveness | Mock Listener + CountDownLatch |\n| **Dependency Management** | Prototype/Singleton state | Bean comparison + Context isolation |\n| **Concurrency Safety** | Shared variables, lock contention | Multi-thread simulation + Atomic |\n| **Resource Release** | Stream closure, connection leaks | try-with-resources + verifyClosed |\n\n## When to Trigger\n\n- **Before Code Review**: Analyze boundary test coverage for key methods before submitting code or creating PRs\n- **Test Case Design**: Discover missing boundary scenarios when designing comprehensive test cases for complex business logic\n- **Refactoring Risk Assessment**: Identify boundary conditions and exception handling that may be affected when refactoring code\n- **Quality Assurance**: Verify that all related boundary conditions are covered after fixing production issues\n- **Onboarding**: Help team members understand potential boundary issues in code and testing best practices\n- **Architecture Design Review**: Evaluate whether system design adequately considers various boundary conditions and exception scenarios",
+  "labels": [
+    "testing",
+    "code-analysis",
+    "unit-test",
+    "boundary-value"
+  ],
+  "license": "HISL-2.0",
+  "type": "SOP",
+  "category": "rnd-testing-design",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1775577600000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1775577600000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

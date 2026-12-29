@@ -1,0 +1,66 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Runtime Log Localization Context",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "applicable",
+      "log_path",
+      "scan_summary",
+      "issue_related_log_found",
+      "direct_log_localization_available",
+      "direct_log_localization_sufficient",
+      "anchors",
+      "mapped_source_locations",
+      "analysis_summary",
+      "fallback_reason"
+    ],
+    "properties": {
+      "applicable": {
+        "type": "boolean",
+        "description": "Whether runtime-log-assisted localization is applicable."
+      },
+      "log_path": {
+        "type": "string",
+        "description": "Runtime log path resolved from bugfix-config.yaml. Empty when not applicable."
+      },
+      "scan_summary": {
+        "type": "string",
+        "description": "Brief summary of scanned log ranges, scan rounds, and whether relevant evidence was found."
+      },
+      "issue_related_log_found": {
+        "type": "boolean",
+        "description": "True only when scanned logs contain evidence related to the reproduced request."
+      },
+      "direct_log_localization_available": {
+        "type": "boolean",
+        "description": "True only when issue-related logs contain project-owned stack frames or source locations that can be mapped to code."
+      },
+      "direct_log_localization_sufficient": {
+        "type": "boolean",
+        "description": "True only when runtime log evidence plus source-code inspection is sufficient to bound the likely faulty logic."
+      },
+      "anchors": {
+        "type": "array",
+        "description": "Runtime log anchors useful for localization, such as endpoint, method, trace ID, error code, exception message, response field, class name, method name, or diagnostic marker.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "mapped_source_locations": {
+        "type": "array",
+        "description": "Mapped project-owned source locations from stack traces or log evidence.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "analysis_summary": {
+        "type": "string",
+        "description": "Brief explanation of how the runtime log evidence relates to possible faulty logic, including whether mapped code is an observation point or root-cause introduction point."
+      },
+      "fallback_reason": {
+        "type": "string",
+        "description": "Reason for falling back to semantic_search or scoped_structural_search. Empty when direct-log localization is sufficient."
+      }
+    }
+  }

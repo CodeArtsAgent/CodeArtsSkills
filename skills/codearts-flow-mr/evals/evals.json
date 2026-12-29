@@ -1,0 +1,59 @@
+{
+  "skill_name": "codearts-flow-mr",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow:mr",
+      "should_trigger": true,
+      "expected_output": "Start MR phase",
+      "expectations": [
+        "Agent triggers codearts-flow-mr skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "MR",
+      "should_trigger": true,
+      "expected_output": "Trigger merge request phase",
+      "expectations": [
+        "Agent triggers codearts-flow-mr skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "merge request",
+      "should_trigger": true,
+      "expected_output": "Create merge request",
+      "expectations": [
+        "Agent triggers codearts-flow-mr skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Committer review",
+      "should_trigger": true,
+      "expected_output": "Execute committer audit",
+      "expectations": [
+        "Agent triggers codearts-flow-mr skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-mr",
+      "expectations": [
+        "Agent does not trigger codearts-flow-mr skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-mr",
+      "expectations": [
+        "Agent does not trigger codearts-flow-mr skill"
+      ]
+    }
+  ]
+}

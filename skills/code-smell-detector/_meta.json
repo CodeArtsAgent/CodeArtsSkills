@@ -1,0 +1,31 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "code-smell-detector",
+  "displayName": "Code Smell Detector",
+  "brief": "Detect code quality issues in Java code such as overly long functions, deep nesting, and magic hardcoded values",
+  "description": "**Prerequisites:**\n\n- Java runtime environment\n- Required files: lib/fixbot-server-cli-1.0.jar, lib/cmetrics.py\n- Download tools from: https://docs.example.invalid\n\n**Features:**\n\n- Multi-dimensional Detection: Detects various code quality issues including long methods, deep nesting, hardcoded values\n- Configurable Thresholds: Supports customizable thresholds for different code quality metrics\n- Comprehensive Reports: Generates detailed reports with problem locations and severity levels\n- Dual Tool Integration: Uses both checkAndFix and cmetrics tools for comprehensive analysis\n- Automated Triggers: Automatically triggers when keywords like \"code quality\", \"code review\", \"code smell\" are detected\n\n**Scenarios:**\n\n- Check code quality for projects or files\n- Perform code reviews\n- Detect code smells and quality issues\n- Support CI/CD integration for automated quality gates\n- Generate code quality reports for QA\n\n**Detection Types:**\n\n| Issue Type | Tool | Default Threshold |\n|------------|------|-------------------|\n| Magic Hardcoded | checkAndFix | - |\n| Long Methods | cmetrics | 50 lines |\n| Deep Nesting | cmetrics | 4 levels |\n| High Cyclomatic Complexity | cmetrics | 20 |\n| Code Duplication | cmetrics | 10% |\n",
+  "labels": [
+    "static-analysis",
+    "code-quality",
+    "code-smell",
+    "detector",
+    "java",
+    "automation"
+  ],
+  "license": "HISL-2.0",
+  "type": "REGULATION",
+  "category": "rnd-coding-review",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1739846400000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1739846400000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

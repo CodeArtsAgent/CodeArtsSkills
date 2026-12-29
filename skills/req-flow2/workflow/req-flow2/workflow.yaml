@@ -1,0 +1,225 @@
+apiVersion: codearts-flow/v1.1
+kind: Orchestration
+
+metadata:
+  name: req-flow2
+  version: "1.0.0"
+  description: "Halo Engine - req-flow2 streamlined requirement development (requirement analysis -> design -> development -> create MR -> merge MR)"
+
+# Translation note: content_rule "contains" values are matching contracts against
+# artifacts produced by the (Chinese) phase skills, so they remain untranslated.
+# 需求背景 = requirement background; 验收标准 = acceptance criteria;
+# 推送结果 = push result; 概述 = overview; 接口 = interface; 任务 = task;
+# 合并 = merge.
+
+variables:
+  - name: change_name
+    type: string
+    required: true
+    source: input
+
+skills:
+  - name: codearts-flow-requirement
+    description: Requirement analysis skill
+  - name: codearts-flow-design
+    description: Design skill
+  - name: codearts-flow-development
+    description: Development implementation skill
+  - name: codearts-flow-mr
+    description: Merge request skill
+
+phases:
+  - id: requirement
+    description: "Requirement analysis: analyze the requirement background and goals, clarify the change scope and boundaries, and produce a requirement proposal and a delta specification"
+    flow_type: ask_confirm
+    products:
+      proposal.md: file
+      delta-spec.md: file
+      stories.md: file
+    steps:
+      - id: requirement_step
+        type: agent
+        skill_ref: codearts-flow-requirement
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/"
+          - type: command
+            cmd: "node ./validation/check-change-name.js"
+            expect_exit: 0
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+            contains: "需求背景"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+            contains: "验收标准"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+            contains: "Given"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+            contains: "Then"
+            severity: error
+
+      - id: story_push_step
+        type: agent
+        skill_ref: codearts-req-workitem
+        phase_description: "Push the Story to CodeArts Req (optional): after requirement analysis completes, ask the user whether to push; if confirmed, create the Story and record the result"
+        products:
+          story-push-report.md: file
+        prompt: |
+          Requirement analysis is complete; proposal.md and delta-spec.md have been generated. Please perform the optional step "Push Story to CodeArts Req".
+
+          Step 1 · Ask the user:
+          Use the AskUserQuestion tool to ask the user: "Requirement analysis is complete. Do you want to push this requirement as a Story to CodeArts Req (requirement management)?" The options are "Push to CodeArts Req" and "Do not push for now".
+
+          Step 2 · Act on the user's choice:
+          - If "Do not push for now" is chosen: directly generate story-push-report.md in the current change directory, stating "Push result: skipped" and the reason, then finish without creating any Req data.
+          - If "Push to CodeArts Req" is chosen: complete it using the codearts-req-workitem flow:
+            1) Identify the target project and model (Scrum/IPD); if the user has not specified a project, use AskUserQuestion to ask for a selection.
+            2) Summarize the Story title and description: take the title from the requirement topic (the user may be asked to confirm), and take the description from the requirement background/goals in proposal.md and the acceptance criteria summary in delta-spec.md.
+            3) Create the Story according to the model: for Scrum, call CreateIssueV4 (tracker_id=7 means Story; fill the above content into title/description); for IPD, call ShowWorkflowTemplate to get the initial state, call ListIssueFields to get the required fields, then call CreateIpdProjectIssue (fall back to BatchCreateIssuesV2 when the fields do not exist).
+            4) Record the creation result (Story number, title, owning project, access link or ID).
+            5) Generate story-push-report.md in the current change directory, stating "Push result: pushed" along with the project, Story number, title, and link.
+
+          Constraints: use the environment variable $REGION for region; hardcoding is forbidden; when there are >=6 parameters or arrays/HTML are involved, pass a JSON file via --cli-jsonInput; only add Stories, never delete or modify existing Req data; when key information is missing, you may continue to use AskUserQuestion to confirm the details.
+
+          When done, stop replying; the engine will verify story-push-report.md.
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/story-push-report.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/story-push-report.md"
+            contains: "推送结果"
+            severity: error
+
+  - id: design
+    description: "Spec design: perform technical design based on the requirement proposal, and produce a detailed design plan and validation plan"
+    flow_type: ask_confirm
+    products:
+      delta-design.md: file
+      validation-design.md: file
+    steps:
+      - id: design_step
+        type: agent
+        skill_ref: codearts-flow-design
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/proposal.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-spec.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+            contains: "概述"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+            contains: "接口"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+            contains: "Pass"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+            contains: "Fail"
+            severity: error
+
+  - id: development
+    description: "Development implementation: write code to implement the feature according to the design plan, including task breakdown and automated validation"
+    flow_type: auto_continue
+    loop:
+      max_iterations: 3
+      break_on:
+        - type: content_rule
+          path: "codespec/changes/{{variables.change_name}}/dev-validation.yaml"
+          contains: "result: pass"
+      backoff:
+        type: exponential
+        base_ms: 2000
+        max_ms: 30000
+    products:
+      tasks.md: file
+      dev-validation.yaml: file
+    steps:
+      - id: development_step
+        type: agent
+        skill_ref: codearts-flow-development
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/delta-design.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/validation-design.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/tasks.md"
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/dev-validation.yaml"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/tasks.md"
+            contains: "任务"
+            severity: error
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/dev-validation.yaml"
+            contains: "result"
+            contains_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+            severity: error
+
+  - id: mr-create
+    description: "Create MR: create a merge request to provide an MR for the review/merge phase"
+    flow_type: auto_continue
+    products:
+      mr-summary.md: file
+    steps:
+      - id: mr_create_step
+        type: agent
+        skill_ref: codearts-flow-mr
+        skill_mode: create
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/dev-validation.yaml"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/mr-summary.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/mr-summary.md"
+            contains: "MR"
+            severity: error
+
+  - id: mr-merge
+    description: "Merge MR: perform Committer review, merge the MR, create the Story, and update the documents"
+    flow_type: ask_confirm
+    products:
+      mr-merge-report.md: file
+    steps:
+      - id: mr_merge_step
+        type: agent
+        skill_ref: codearts-flow-mr
+        skill_mode: merge
+        gate:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/mr-summary.md"
+        verify:
+          - type: product_exists
+            path: "codespec/changes/{{variables.change_name}}/mr-merge-report.md"
+          - type: content_rule
+            path: "codespec/changes/{{variables.change_name}}/mr-merge-report.md"
+            contains: "合并"
+            severity: error

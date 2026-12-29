@@ -1,0 +1,32 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "unit-test-fixer",
+  "displayName": "Unit Test Fixer",
+  "brief": "Automatically diagnoses and fixes common unit test failures including assertion failures, null pointer exceptions, Mock configuration errors, and test infrastructure issues.",
+  "description": "**Prerequisites:**\\n\\n- Test framework installed (JUnit, JUnit5, TestNG, or GTest)\\n- Access to test source code and build configuration\\n- Understanding of test failure symptoms\\n\\n**Features:**\\n\\n- Diagnose and fix null pointer exceptions in tests\\n- Fix assertion failures and expected/actual mismatches\\n- Resolve Mock configuration errors\\n- Fix dependency injection failures\\n- Handle async test race conditions\\n- Fix memory leaks in test code\\n- Support multiple frameworks: GTest, JUnit, JUnit5, TestNG\\n\\n**Scenarios:**\\n\\n- Fix unit test failures in Java projects\\n- Fix unit test failures in C++ projects\\n- Resolve NPE in test setup\\n- Fix Mock not called errors",
+  "labels": [
+    "unit-test",
+    "fixer",
+    "junit",
+    "gtest",
+    "testng",
+    "mock",
+    "assertion"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-testing-ut",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1774268049
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1774268049
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

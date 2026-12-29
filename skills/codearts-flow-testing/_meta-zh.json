@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-testing",
+  "displayName": "Codearts Flow 自动化测试",
+  "brief": "自动化测试阶段 skill，执行单元测试、接口测试、UI测试，生成测试报告。",
+  "description": "**前置条件:**\n\n- 代码实现已完成\n- 测试框架已配置\n\n**功能特性:**\n\n- 执行单元测试\n- 执行接口测试\n- 使用 Playwright 执行 UI 测试\n- 生成测试报告\n\n**使用场景:**\n\n- /codearts-flow:testing 触发\n- 自动化测试阶段",
+  "labels": ["codearts-flow", "测试", "单元测试", "UI测试", "playwright"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "testing",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "stack-trace-extractor",
+  "displayName": "Stack Trace Extractor",
+  "brief": "Accurately extracts core stack traces for multithreaded crashes, deadlocks, or exceptions from log files.",
+  "description": "**Prerequisites:**\n\n- Log file path required\n- Supported log formats: .log / .txt / .json / .csv / .xlsx\n\n**Features:**\n\n- Automatically identifies Java and Python exceptions, thread crashes, and deadlock events in logs\n- Multi-format support: log, txt, csv, json, xlsx, excel\n- Root cause analysis: outputs call chains, suspect positioning, defect mechanisms, fix suggestions, and verification steps\n- High-risk signal detection: flags missing null checks, deadlock risks, recursion issues, etc.\n- Troubleshooting strategies: provides data flow tracking, binary search, hypothesis verification, etc.\n\n**Scenarios:**\n\n- Analyzing exception events in logs\n- Troubleshooting service crashes or deadlocks\n- Locating null pointer exceptions and root cause analysis\n- Multithreaded crash diagnostics",
+  "labels": [
+    "log analysis",
+    "stack trace extraction",
+    "exception diagnosis",
+    "deadlock detection",
+    "thread crash",
+    "root cause analysis",
+    "troubleshooting",
+    "Java",
+    "Python"
+  ],
+  "license": "HISL-2.0",
+  "type": "SOP",
+  "category": "rnd-testing-defect",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1779571200000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1779571200000,
+      "changes": "Initial release of Stack Trace Extractor skill"
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

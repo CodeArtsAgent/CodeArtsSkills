@@ -1,0 +1,29 @@
+{
+  "name": "codearts-flow-doc-init",
+  "description": "Initialize the project's base document structure. Generate a skeleton for empty projects, and fill it in from code analysis for legacy projects.",
+  "version": "1.0.0",
+  "category": "auxiliary",
+  "triggers": [
+    "/codearts-flow-doc-init",
+    "/codearts-flow:doc-init",
+    "document initialization",
+    "initialize documents"
+  ],
+  "dependencies": [
+    "legacy-code-summarizer",
+    "api-spec-designer"
+  ],
+  "outputs": [
+    "docs/product/PRODUCT.md",
+    "docs/product/PRODUCT_CHANGELOG.md",
+    "docs/architecture/ARCHITECTURE.md",
+    "docs/CHANGELOG.md",
+    "docs/api/API.md",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "features": [
+    "project-type-detection",
+    "flow-driven-update"
+  ]
+}

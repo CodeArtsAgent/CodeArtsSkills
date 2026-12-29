@@ -1,0 +1,68 @@
+{
+  "skill_name": "codearts-flow-brainstorming",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow-brainstorming",
+      "should_trigger": true,
+      "expected_output": "Start brainstorming phase",
+      "expectations": [
+        "Agent triggers codearts-flow-brainstorming skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "brainstorming",
+      "should_trigger": true,
+      "expected_output": "Trigger brainstorming",
+      "expectations": [
+        "Agent triggers codearts-flow-brainstorming skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "requirement exploration",
+      "should_trigger": true,
+      "expected_output": "Start requirement exploration",
+      "expectations": [
+        "Agent triggers codearts-flow-brainstorming skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "technical solution",
+      "should_trigger": true,
+      "expected_output": "Design technical solution",
+      "expectations": [
+        "Agent triggers codearts-flow-brainstorming skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "deepen requirement understanding",
+      "should_trigger": true,
+      "expected_output": "Deepen requirement understanding",
+      "expectations": [
+        "Agent triggers codearts-flow-brainstorming skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-brainstorming",
+      "expectations": [
+        "Agent does not trigger codearts-flow-brainstorming skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-brainstorming",
+      "expectations": [
+        "Agent does not trigger codearts-flow-brainstorming skill"
+      ]
+    }
+  ]
+}

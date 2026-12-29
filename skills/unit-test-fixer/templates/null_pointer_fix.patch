@@ -1,0 +1,62 @@
+# Null Pointer Fix Template
+
+## Problem
+Test encounters null pointer dereference or assertion failure with nullptr
+
+## Solution
+
+### Before
+```cpp
+void TestFixture::SetUp() {
+    // Missing initialization
+    component_ = nullptr;
+}
+
+TEST_F(TestFixture, TestMethod) {
+    component_->DoSomething();  // Crash!
+}
+```
+
+### After
+```cpp
+void TestFixture::SetUp() {
+    component_ = new Component();
+    ASSERT_NE(component_, nullptr);
+}
+
+void TestFixture::TearDown() {
+    delete component_;
+    component_ = nullptr;
+}
+
+TEST_F(TestFixture, TestMethod) {
+    ASSERT_NE(component_, nullptr);
+    component_->DoSomething();
+}
+```
+
+## Mock Setup Example
+
+### Before
+```cpp
+void TestFixture::SetUp() {
+    // Missing mock initialization
+}
+
+TEST_F(TestFixture, TestMockCall) {
+    EXPECT_CALL(*mock_, Method(_)).Times(1);
+    // mock_ is nullptr - crash!
+}
+```
+
+### After
+```cpp
+void TestFixture::SetUp() {
+    mock_ = std::make_unique<MockClass>();
+    ASSERT_NE(mock_, nullptr);
+}
+
+void TestFixture::TearDown() {
+    mock_.reset();
+}
+```

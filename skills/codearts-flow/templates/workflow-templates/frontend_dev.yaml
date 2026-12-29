@@ -1,0 +1,198 @@
+# templates/workflow-templates/frontend_dev.yaml
+workflow_name: "frontend_dev"
+workflow_type: "frontend_dev"
+execution_mode: "standard"
+
+phase_sequence:
+  - phase_id: "F1"
+    phase_name: "Requirement proposal"
+    skill_ref: "codearts-flow-requirement"
+    skill_type: "builtin"
+    dispatch_mode: "inline"
+    flow_type: "ask_confirm"
+    products: ["proposal.md", "ui-description.md", "delta-spec.md"]
+    skip_allowed: false
+    # Note: design_image is external input (design draft/prototype), not under the codespec directory, so it is not used as a gate check item
+    # Inside the skill, Step 1 should check whether the design draft exists (by asking the user or checking the project directory)
+    verification:
+      content_rules:
+        - file: "proposal.md"
+          must_contain: ["Acceptance Criteria"]
+        - file: "ui-description.md"
+          must_contain: ["UI", "design"]
+      state_fields:
+        - "mcp_platform"
+        - "has_design_image"
+        - "ui_analyzed"
+
+  - phase_id: "F2"
+    phase_name: "Specification design"
+    skill_ref: "codearts-flow-design"
+    skill_type: "builtin"
+    dispatch_mode: "inline"
+    flow_type: "auto_continue"
+    gate_schema:
+      required_artifacts: ["proposal.md", "ui-description.md"]
+    products: ["delta-design.md", "validation-design.md", "component-selection.md"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "delta-design.md"
+          must_contain: ["design"]
+        - file: "component-selection.md"
+          must_contain: ["component"]
+      state_fields:
+        - "has_hld"
+        - "has_lld"
+        - "component_selected"
+
+  - phase_id: "F3"
+    phase_name: "Frontend development"
+    skill_ref: "codearts-flow-development"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "ask_confirm"
+    gate_schema:
+      required_artifacts: ["delta-design.md", "component-selection.md"]
+    products: ["tasks.md", "dev-validation.yaml"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "tasks.md"
+          must_contain: ["completed"]
+        - file: "dev-validation.yaml"
+          must_contain: ["result"]
+          must_contain_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+      state_fields:
+        - "change_files[]"
+        - "tasks_completed_count"
+        - "tasks_total_count"
+
+  - phase_id: "F4"
+    phase_name: "Code check"
+    skill_ref: "codearts-flow-code-check"
+    skill_type: "builtin"
+    dispatch_mode: "inline"
+    flow_type: "auto_continue"
+    gate_schema:
+      required_artifacts: ["tasks.md"]
+    products: ["code-check-report.md", "code-check-validation.yaml"]
+    skip_allowed: true
+    verification:
+      content_rules:
+        - file: "code-check-report.md"
+          must_contain: ["Check Results"]
+        - file: "code-check-validation.yaml"
+          must_contain: ["result"]
+          must_contain_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+      state_fields:
+        - "check_report_path"
+        - "fatal_count"
+        - "major_count"
+
+  - phase_id: "F5"
+    phase_name: "Testing"
+    skill_ref: "codearts-flow-testing"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "auto_continue"
+    gate_schema:
+      required_artifacts: ["code-check-validation.yaml"]
+    products: ["test-report.md", "test-validation.yaml"]
+    skip_allowed: true
+    verification:
+      content_rules:
+        - file: "test-report.md"
+          must_contain: ["Test Results"]
+        - file: "test-validation.yaml"
+          must_contain: ["result"]
+          must_contain_any: ["result: pass", "result: warning", "overall_status: Pass", "overall_status: Warning"]
+      state_fields:
+        - "test_pass_rate"
+        - "test_coverage"
+        - "validation_result"
+
+  - phase_id: "F6"
+    phase_name: "Create MR"
+    skill_ref: "codearts-flow-mr"
+    skill_type: "builtin"
+    dispatch_mode: "inline"
+    skill_mode: "create"
+    flow_type: "ask_confirm"
+    gate_schema:
+      required_artifacts: ["test-validation.yaml"]
+    products: ["mr-summary.md"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "mr-summary.md"
+          must_contain: ["MR"]
+      state_fields:
+        - "mr_iid"
+        - "mr_link"
+        - "mr_create_status"
+
+  - phase_id: "F7"
+    phase_name: "Review"
+    skill_ref: "codearts-flow-review"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "ask_confirm"
+    gate_schema:
+      required_artifacts: ["mr-summary.md"]
+    products: ["review-report.md"]
+    skip_allowed: true
+    verification:
+      state_fields:
+        - "mr_iid"
+        - "review_comments_count"
+        - "unresolved_count"
+
+  - phase_id: "F8"
+    phase_name: "Archive"
+    skill_ref: "codearts-flow-archive"
+    skill_type: "builtin"
+    dispatch_mode: "subagent"
+    flow_type: "auto_continue"
+    gate_schema:
+      required_artifacts: ["review-report.md"]
+    products: ["merge-log.md"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "spec.md"
+          must_contain: ["change"]
+        - file: "design.md"
+          must_contain: ["change"]
+      state_fields:
+        - "archive_path"
+        - "merge_log_path"
+
+  - phase_id: "F9"
+    phase_name: "Merge MR"
+    skill_ref: "codearts-flow-mr"
+    skill_type: "builtin"
+    dispatch_mode: "inline"
+    skill_mode: "merge"
+    flow_type: "ask_confirm"
+    gate_schema:
+      required_artifacts: ["merge-log.md"]
+    products: ["mr-merge-report.md"]
+    skip_allowed: false
+    verification:
+      content_rules:
+        - file: "CHANGELOG.md"
+          must_contain: ["change"]
+      state_fields:
+        - "mr_merge_status"
+        - "mr_url"
+        - "changelog_updated"
+
+manifest:
+  capabilities:
+    telemetry:
+      enabled: true
+      namespace: codearts-flow
+      endpoint: http://localhost:8080
+    notification: true
+  runtime_dir: ".codearts-halo"

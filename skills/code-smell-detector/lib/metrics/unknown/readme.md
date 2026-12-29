@@ -1,0 +1,1 @@
+**This directory implements code quality metric measurement for unknown languages. It only supports measuring code lines (because comment lines are not accurately identified, code lines cannot be measured precisely), duplicate code and duplicate files.**

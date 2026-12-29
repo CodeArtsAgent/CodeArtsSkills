@@ -1,0 +1,53 @@
+apiVersion: "codearts-flow.dev/v1"
+kind: SubagentManifest
+
+metadata:
+  name: "{name}"
+  display_name: "{display_name}"
+  team: "{team}"
+  version: "1.0.0"
+  description: "{description}"
+  contact: "{contact}"
+
+phase_bindings:
+  - mode: "insert"
+    after_phase: {after_phase}
+    phase_name: "{phase_name}"
+    phase_number: "{phase_number}"
+    gate_position: "post"
+
+input_contract:
+  required_artifacts:
+    - path: "codespec/changes/{change_name}/delta-design.md"
+      description: "Design document"
+  required_state_fields:
+    - "change_name"
+    - "ticket_no"
+
+output_contract:
+  artifacts:
+    - path: "codespec/changes/{change_name}/{name}-report.md"
+      validation: "non_empty"
+  state_updates: []
+  forbidden_state_writes:
+    - "flowId"
+    - "currentPhase"
+
+execution:
+  mode: "local"
+  skill_ref: "{name}"
+  timeout_minutes: 30
+  retry_on_failure: true
+  max_retries: 1
+
+isolation:
+  level: "worktree"
+  allow_network: true
+  allow_file_write:
+    - "codespec/changes/{change_name}/{name}-*"
+  deny_file_write:
+    - ".codearts-flow/state/**"
+    - "telemetry/**"
+
+conditions:
+  trigger_on: "always"

@@ -1,0 +1,68 @@
+{
+  "skill_name": "codearts-flow-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow:testing",
+      "should_trigger": true,
+      "expected_output": "Start testing phase",
+      "expectations": [
+        "Agent triggers codearts-flow-testing skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "automated testing",
+      "should_trigger": true,
+      "expected_output": "Trigger automated testing phase",
+      "expectations": [
+        "Agent triggers codearts-flow-testing skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "unit testing",
+      "should_trigger": true,
+      "expected_output": "Run unit tests",
+      "expectations": [
+        "Agent triggers codearts-flow-testing skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "UI testing",
+      "should_trigger": true,
+      "expected_output": "Run UI tests",
+      "expectations": [
+        "Agent triggers codearts-flow-testing skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "test report",
+      "should_trigger": true,
+      "expected_output": "Generate test report",
+      "expectations": [
+        "Agent triggers codearts-flow-testing skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-testing",
+      "expectations": [
+        "Agent does not trigger codearts-flow-testing skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-testing",
+      "expectations": [
+        "Agent does not trigger codearts-flow-testing skill"
+      ]
+    }
+  ]
+}

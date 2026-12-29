@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MetamorphicRelation",
+  "description": "Schema for a single metamorphic relation (MR) definition used to generate deterministic code mutations and compare base vs mutated runs.",
+  "type": "object",
+  "required": ["mr_id", "transform", "metrics", "expected_relation", "bug_signature"],
+  "properties": {
+    "mr_id": {
+      "type": "string",
+      "description": "Short identifier of the MR."
+    },
+    "transform": {
+      "type": "object",
+      "description": "Mutation strategy and where it must be applied in the reproducer.",
+      "required": ["kind", "target_span"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "The syntactic/semantic mutation strategy to apply."
+        },
+        "target_span": {
+          "type": "object",
+          "description": "Line-span region in the BRT reproducer where mutation must be applied.",
+          "required": ["start", "end"],
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Start line number (1-based, inclusive)."
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "End line number (1-based, inclusive). Must be >= start."
+            }
+          },
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes to guide mutation application.",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Definition of the metric used to compare base (v0) and mutated (vi) runs.",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Identifier for the metric to be compared between base and mutated runs (e.g., 'violation_count', 'accuracy')."
+        },
+        "source": {
+          "type": "string",
+          "description": "Optional hint about where the metric comes from (project-specific, descriptive only)."
+        },
+        "definition": {
+          "type": "string",
+          "description": "Optional natural-language definition of how the metric should be computed from underlying artifacts."
+        }
+      },
+      "additionalProperties": false
+    },
+    "expected_relation": {
+      "type": "string",
+      "description": "Ideal relation between base (v0) and mutated (vi) metrics as a simple expression string (e.g., 'vi <= v0', 'vi == v0')."
+    },
+    "bug_signature": {
+      "type": "string",
+      "description": "Relation that indicates the bug is triggered (e.g., 'vi > v0'). When this holds, treat the defect as successfully reproduced."
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "description": "Ensure target_span.end is not smaller than target_span.start.",
+      "properties": {
+        "transform": {
+          "properties": {
+            "target_span": {
+              "properties": {
+                "end": { "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

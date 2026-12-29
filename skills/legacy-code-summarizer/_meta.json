@@ -1,0 +1,30 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "legacy-code-summarizer",
+  "displayName": "Legacy Code Summarizer",
+  "brief": "Analyzes legacy codebases to generate comprehensive summaries and actionable insights, helping developers quickly grasp unfamiliar code structures, logic, and entry points.",
+  "description": "This skill is designed to analyze legacy codebases and generate comprehensive summaries along with actionable insights to assist developers in rapidly understanding unfamiliar code structures, operational logic, and main entry points. It is particularly suitable for new project onboarding, reverse-engineering documentation for undocumented systems, and identifying areas for code improvement.",
+  "labels": [
+    "Legacy Code",
+    "Code Structure",
+    "Reverse Engineering",
+    "Runtime Logic",
+    "Code Summary"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-coding-doc",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1739846400000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1739846400000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

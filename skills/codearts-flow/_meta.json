@@ -1,0 +1,71 @@
+{
+  "owner": "huawei",
+  "team": "Cloud Software R&D Department",
+  "slug": "codearts-flow",
+  "displayName": "Codearts Flow - Platform development workflow",
+  "brief": "Platform development workflow skill, integrating the full flow of requirement→design→development→code check→review→MR→automated testing. Supports implicit trigger keywords (bug fix, look at the log error, troubleshoot the problem, etc.).",
+  "description": "Development workflow skill, integrating the full flow of requirement→design→development→code check→review→MR→automated testing. Supports platform integration (Requirement MCP, DTS MCP, CodeHub MCP) and continuous document sync. Trigger keywords: /codearts-flow, development workflow, complete development workflow, requirement to delivery. Implicit triggers: bug fix, look at the log error, troubleshoot the problem, locate the root cause, analyze error.log, check the log, fault troubleshooting, stack trace, exception analysis, null pointer exception, NullPointerException, TooManyResultsException, service crash, analyze the call chain, trace the link, locate the error node.",
+  "labels": ["Platform", "Development workflow", "Requirement analysis", "Design", "Code check", "Review", "MR", "Automated testing", "Bug fix", "Fault troubleshooting"],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-dev-workflow",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "2.9.0",
+    "publishedAt": 1748533200000
+  },
+  "history": [
+    {
+      "version": "2.9.0",
+      "publishedAt": 1748533200000
+    },
+    {
+      "version": "2.8.0",
+      "publishedAt": 1748526800000
+    },
+    {
+      "version": "2.6.0",
+      "publishedAt": 1748446800000
+    },
+    {
+      "version": "2.5.1",
+      "publishedAt": 1748356800000
+    },
+    {
+      "version": "2.5.0",
+      "publishedAt": 1748353200000
+    },
+    {
+      "version": "2.4.0",
+      "publishedAt": 1748266800000
+    },
+    {
+      "version": "2.3.0",
+      "publishedAt": 1748180400000
+    },
+    {
+      "version": "2.2.2",
+      "publishedAt": 1748094000000
+    },
+    {
+      "version": "2.2.1",
+      "publishedAt": 1748007600000
+    },
+    {
+      "version": "2.1.1",
+      "publishedAt": 1747921200000
+    },
+    {
+      "version": "2.1.0",
+      "publishedAt": 1747440000000
+    },
+    {
+      "version": "1.1.0",
+      "publishedAt": 1747440000000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1747116000000
+    }
+  ]
+}

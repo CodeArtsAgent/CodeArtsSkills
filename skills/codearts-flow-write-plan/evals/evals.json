@@ -1,0 +1,68 @@
+{
+  "skill_name": "codearts-flow-write-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow-write-plan",
+      "should_trigger": true,
+      "expected_output": "Start plan writing phase",
+      "expectations": [
+        "Agent triggers codearts-flow-write-plan skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "write-plan",
+      "should_trigger": true,
+      "expected_output": "Trigger plan writing",
+      "expectations": [
+        "Agent triggers codearts-flow-write-plan skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "plan authoring",
+      "should_trigger": true,
+      "expected_output": "Write implementation plan",
+      "expectations": [
+        "Agent triggers codearts-flow-write-plan skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "implementation plan",
+      "should_trigger": true,
+      "expected_output": "Create implementation plan",
+      "expectations": [
+        "Agent triggers codearts-flow-write-plan skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "break down tasks",
+      "should_trigger": true,
+      "expected_output": "Break down tasks into bite-sized steps",
+      "expectations": [
+        "Agent triggers codearts-flow-write-plan skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-write-plan",
+      "expectations": [
+        "Agent does not trigger codearts-flow-write-plan skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-write-plan",
+      "expectations": [
+        "Agent does not trigger codearts-flow-write-plan skill"
+      ]
+    }
+  ]
+}

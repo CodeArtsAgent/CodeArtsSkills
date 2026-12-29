@@ -1,0 +1,77 @@
+{
+  "skill_name": "codearts-flow-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow:design",
+      "should_trigger": true,
+      "expected_output": "Start design phase",
+      "expectations": [
+        "Agent triggers codearts-flow-design skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "design",
+      "should_trigger": true,
+      "expected_output": "Trigger design phase",
+      "expectations": [
+        "Agent triggers codearts-flow-design skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "architecture document",
+      "should_trigger": true,
+      "expected_output": "Update architecture documentation",
+      "expectations": [
+        "Agent triggers codearts-flow-design skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "technical solution",
+      "should_trigger": true,
+      "expected_output": "Create technical solution",
+      "expectations": [
+        "Agent triggers codearts-flow-design skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "HLD",
+      "should_trigger": true,
+      "expected_output": "Create high-level design document",
+      "expectations": [
+        "Agent triggers codearts-flow-design skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "LLD",
+      "should_trigger": true,
+      "expected_output": "Create low-level design document",
+      "expectations": [
+        "Agent triggers codearts-flow-design skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-design",
+      "expectations": [
+        "Agent does not trigger codearts-flow-design skill"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-design",
+      "expectations": [
+        "Agent does not trigger codearts-flow-design skill"
+      ]
+    }
+  ]
+}

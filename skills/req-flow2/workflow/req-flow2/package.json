@@ -1,0 +1,9 @@
+{
+  "name": "@codearts-flow/req-flow2",
+  "version": "1.0.0",
+  "description": "Halo Engine - req-flow2 streamlined requirement development",
+  "bin": {
+    "codearts-flow-req-flow2": "./install.js"
+  },
+  "type": "module"
+}

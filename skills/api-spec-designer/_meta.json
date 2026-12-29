@@ -1,0 +1,35 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "api-spec-designer",
+  "displayName": "API Spec Designer",
+  "brief": "The system automatically generates a Swagger YAML file that complies with Huawei's API Designer specifications based on user requirements",
+  "description": "The system automatically generates a Swagger YAML file that complies with Huawei's API Designer specifications based on user requirements. **Scenarios where this skill must be used**: User mentions \"Create API\", \"Design API\", \"Write API\", \"Generate Swagger\", \"Generate OpenAPI\", \"RESTful API\", \"User Management API\", \"Login Registration API\", \"Add Delete Modify API\", \"CRUD API\", \"Interface Documentation\", \"API Specification\", \"API Definition\", \"YAML\", \"YML\", \"API\", \"API Example\", etc. This skill should be invoked regardless of whether the user explicitly mentions \"Swagger\" or \"API Designer\".",
+  "labels": [
+    "interface design",
+    "OpenApi",
+    "Swagger",
+    "YAML",
+    "generator",
+    "RESTful"
+  ],
+  "license": "HISL-2.0",
+  "lifecycleState": "DEVELOPING",
+  "type": "REGULATION",
+  "category": "rnd-arch-api",
+  "latest": {
+    "version": "1.1.0",
+    "publishedAt": 1777255200000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1776133800000
+    },
+    {
+      "version": "1.1.0",
+      "publishedAt": 1777255200000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

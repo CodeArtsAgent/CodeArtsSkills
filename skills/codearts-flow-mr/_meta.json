@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-mr",
+  "displayName": "Codearts Flow MR",
+  "brief": "MR phase skill; creates the MR, performs Committer review, merges the MR, including document changes.",
+  "description": "**Prerequisites:**\n\n- Code review completed\n- All tests passed\n\n**Features:**\n\n- Create merge request via CodeHub\n- Execute committer audit\n- Merge MR with document changes\n\n**Scenarios:**\n\n- /codearts-flow:mr trigger\n- MR creation and merge phase",
+  "labels": ["codearts-flow", "mr", "merge-request", "committer"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "mr",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

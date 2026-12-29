@@ -1,0 +1,31 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-code-check",
+  "displayName": "Codearts Flow Code Check",
+  "brief": "Code check phase skill; prefers the codecheck engine for static checking + fixing, and degrades to built-in standards + code smell detection.",
+  "description": "**Prerequisites:**\n\n- codearts-flow workflow initialized\n- Code changes ready for review\n\n**Features:**\n\n- codecheck engine integration (full scan + quick fix + AI fix)\n- Runtime plugin detection with auto-install prompt\n- Fallback to Huawei Java coding standards + code smell detection\n- Document sync verification\n\n**Scenarios:**\n\n- /codearts-flow:code-check trigger\n- Code quality review phase",
+  "labels": ["codearts-flow", "code-check", "quality", "standards", "codecheck"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "code-check",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "2.1.0",
+    "publishedAt": 1785801600000
+  },
+  "history": [
+    {
+      "version": "2.1.0",
+      "publishedAt": 1785801600000
+    },
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

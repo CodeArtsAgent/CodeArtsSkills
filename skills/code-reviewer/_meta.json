@@ -1,0 +1,32 @@
+{
+  "owner": "example-user",
+  "team": "Cloud Software R&D Department",
+  "slug": "code-reviewer",
+  "displayName": "Code Reviewer Skill",
+  "brief": "Comprehensive code risk review covering memory safety, injection vulnerabilities, concurrency issues, resource management, and information exposure.",
+  "description": "**Prerequisites:**\n\n- Code files in supported languages (Python, JavaScript, TypeScript, Java, C/C++, Go, Rust, Ruby, ArkTS)\n- Access to Read, Grep, and Glob tools\n- Language-specific analysis strategies loaded dynamically\n\n**Features:**\n\n- Systematic 5-step review workflow\n- Language-specific risk analysis strategies\n- Five risk categories: memory, injection, concurrency, resource, information\n- Confidence assessment with evidence-based scoring\n- Structured output in console or JSON format\n- Support for standalone and invoked modes\n\n**Scenarios:**\n\n- Security review of code files or directories\n- Vulnerability detection and risk analysis\n- Memory safety and concurrency problem detection\n- Comprehensive security scanning\n- MR-integrated code review via mr-reviewer skill",
+  "labels": [
+    "code-review",
+    "security",
+    "vulnerability-detection",
+    "memory-safety",
+    "concurrency",
+    "injection",
+    "resource-management"
+  ],
+  "license": "HISL-2.0",
+  "type": "BEST_PRACTICE",
+  "category": "rnd-coding-review",
+  "lifecycleState": "PRODUCTION",
+  "latest": {
+    "version": "1.0.0",
+    "publishedAt": 1744579200000
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "publishedAt": 1744579200000
+    }
+  ],
+  "distributionNote": "Public edition: local identifiers, paths or packaging details adapted for distribution."
+}

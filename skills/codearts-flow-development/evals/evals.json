@@ -1,0 +1,68 @@
+{
+  "skill_name": "codearts-flow-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/codearts-flow:development",
+      "should_trigger": true,
+      "expected_output": "Start development phase",
+      "expectations": [
+        "Agent triggers codearts-flow-development skill"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "development",
+      "should_trigger": true,
+      "expected_output": "Trigger development phase",
+      "expectations": [
+        "Agent triggers codearts-flow-development skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "TDD",
+      "should_trigger": true,
+      "expected_output": "Execute TDD development cycle",
+      "expectations": [
+        "Agent triggers codearts-flow-development skill"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "coding",
+      "should_trigger": true,
+      "expected_output": "Start coding",
+      "expectations": [
+        "Agent triggers codearts-flow-development skill"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "implementation",
+      "should_trigger": true,
+      "expected_output": "Start implementation",
+      "expectations": [
+        "Agent triggers codearts-flow-development skill"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "write a unit test",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-development",
+      "expectations": [
+        "Agent does not trigger codearts-flow-development skill"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "refactor this function",
+      "should_trigger": false,
+      "expected_output": "Should not trigger codearts-flow-development",
+      "expectations": [
+        "Agent does not trigger codearts-flow-development skill"
+      ]
+    }
+  ]
+}

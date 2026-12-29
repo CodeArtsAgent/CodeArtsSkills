@@ -1,0 +1,27 @@
+{
+  "owner": "CodeArts",
+  "team": "Huawei",
+  "slug": "codearts-flow-design",
+  "displayName": "Codearts Flow 设计",
+  "brief": "设计阶段 skill，分析现有架构，生成技术方案，更新架构文档。",
+  "description": "**前置条件:**\n\n- 需求分析已完成\n- 架构文档已存在\n\n**功能特性:**\n\n- 分析现有架构\n- 生成技术方案\n- 更新架构文档\n\n**使用场景:**\n\n- /codearts-flow:design 触发\n- 技术设计阶段",
+  "labels": ["codearts-flow", "设计", "架构", "高层设计", "低层设计"],
+  "license": "MIT",
+  "type": "skill",
+  "category": "design",
+  "lifecycleState": "DEVELOPING",
+  "latest": {
+    "version": "1.2.1",
+    "publishedAt": 1748563200000
+  },
+  "history": [
+    {
+      "version": "1.2.1",
+      "publishedAt": 1748563200000
+    },
+    {
+      "version": "1.0.0",
+      "publishedAt": 1748304000000
+    }
+  ]
+}

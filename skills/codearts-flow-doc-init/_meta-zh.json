@@ -1,0 +1,29 @@
+{
+  "name": "codearts-flow-doc-init",
+  "description": "初始化项目基础文档结构。空白项目生成骨架，存量项目从代码分析填充。",
+  "version": "1.0.0",
+  "category": "辅助",
+  "triggers": [
+    "/codearts-flow-doc-init",
+    "/codearts-flow:doc-init",
+    "文档初始化",
+    "初始化文档"
+  ],
+  "dependencies": [
+    "legacy-code-summarizer",
+    "api-spec-designer"
+  ],
+  "outputs": [
+    "docs/product/PRODUCT.md",
+    "docs/product/PRODUCT_CHANGELOG.md",
+    "docs/architecture/ARCHITECTURE.md",
+    "docs/CHANGELOG.md",
+    "docs/api/API.md",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "features": [
+    "项目类型检测",
+    "流程驱动更新"
+  ]
+}

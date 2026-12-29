@@ -1,0 +1,7 @@
+apiVersion: codearts-flow/v1
+kind: Skill
+metadata:
+  name: codearts-flow-compose
+  version: "1.0.0"
+  description: "Configuration-type skill: discovers and registers subagents and generates custom workflow templates"
+  skill_type: user_skill
